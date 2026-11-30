@@ -13,6 +13,8 @@ export type Column<T> = {
   className?: string;
   testId?: string | ((row: T) => string);
   truncate?: boolean;
+  // Shown on hover, for example to reveal the full text of a truncated cell.
+  title?: (row: T) => string | undefined;
 };
 
 export type OnSort = (column: string, direction: "asc" | "desc" | "none") => void;

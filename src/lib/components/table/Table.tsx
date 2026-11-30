@@ -246,7 +246,7 @@ export const VuiTable = <T extends Row>({
 
             {/* Row info */}
             {columns.map((column) => {
-              const { name, render, className, testId } = column;
+              const { name, render, className, testId, title } = column;
               const cellClasses = classNames(className, {
                 "vuiTableCell--truncate": column.truncate
               });
@@ -256,6 +256,7 @@ export const VuiTable = <T extends Row>({
                   key={name}
                   className={cellClasses}
                   data-testid={typeof testId === "function" ? testId(row) : testId}
+                  title={title?.(row)}
                 >
                   <VuiTableCell column={column}>{render ? render(row, rowIndex) : row[column.name]}</VuiTableCell>
                 </td>

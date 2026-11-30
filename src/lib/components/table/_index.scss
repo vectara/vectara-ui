@@ -70,6 +70,8 @@ $tableResponsiveBreakpointSmall: 500px;
     font-size: $fontSizeStandard;
     font-weight: $fontWeightBold;
     padding: $sizeXxs;
+    // Browsers center header text by default, which misaligns headers that wrap.
+    text-align: left;
   }
 
   & > tbody > tr > td {
