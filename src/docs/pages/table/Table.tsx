@@ -178,7 +178,8 @@ export const Table = () => {
           <p>{person.description}</p>
         </VuiText>
       ),
-      truncate: true
+      truncate: true,
+      title: (person: Person) => person.description
     },
     {
       name: "role",
