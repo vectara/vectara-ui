@@ -94,10 +94,17 @@ const flipToFit = (preferredStart: number, flippedStart: number, size: number, v
 
 const calculatePopoverPosition = (
   button: HTMLElement | null,
-  popoverSize: Size,
+  popoverSize: Size | undefined,
   anchorOptions: { anchorSide: AnchorSide; offsetX: number; offsetY: number }
 ): Position | undefined => {
   if (!button) return undefined;
+
+  // Until the popover has been measured we can't anchor it without risking it overflowing
+  // the viewport. Contents that receive focus while overflowing scroll the page sideways,
+  // so park it inside the visible area. It's measured and anchored before it's painted.
+  if (!popoverSize) {
+    return { top: `${window.scrollY + VIEWPORT_MARGIN}px`, left: `${window.scrollX + VIEWPORT_MARGIN}px` };
+  }
 
   const { anchorSide, offsetX = 0, offsetY = 0 } = anchorOptions;
   const { side, alignment } = ANCHOR_SIDE_TO_PLACEMENT[anchorSide];
@@ -157,7 +164,7 @@ export const VuiPopover = ({
   const returnFocusElRef = useRef<HTMLElement | null>(null);
   const buttonRef = useRef<HTMLElement | null>(null);
   const [popover, setPopover] = useState<HTMLDivElement | null>(null);
-  const [popoverSize, setPopoverSize] = useState<Size>({ width: 0, height: 0 });
+  const [popoverSize, setPopoverSize] = useState<Size>();
   const [, setPositionMarker] = useState<number>(0);
   const isFullScreen = useMediaQuery(FULL_SCREEN_MEDIA_QUERY);
   const [showTransition, setShowTransition] = useState(false);
@@ -240,7 +247,7 @@ export const VuiPopover = ({
     const measure = () => {
       // Offset dimensions ignore the transform applied by the transition.
       const { offsetWidth: width, offsetHeight: height } = popover;
-      setPopoverSize((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
+      setPopoverSize((prev) => (prev?.width === width && prev.height === height ? prev : { width, height }));
     };
 
     // The content can resize without the popover re-rendering.
