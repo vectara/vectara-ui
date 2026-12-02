@@ -40,6 +40,7 @@ export const Sizes = () => {
                 onClick={() => console.log("click")}
                 onMouseOver={() => console.log("mouse over")}
                 onMouseOut={() => console.log("mouse out")}
+                title={`Size ${size}`}
               >
                 Size {size}
               </VuiButtonPrimary>
@@ -52,7 +53,7 @@ export const Sizes = () => {
         <VuiFlexContainer>
           {BUTTON_SIZE.map((size) => (
             <VuiFlexItem grow={false} key={size}>
-              <VuiButtonSecondary icon={icon} color="primary" size={size} isLoading={isLoading}>
+              <VuiButtonSecondary icon={icon} color="primary" size={size} isLoading={isLoading} title={`Size ${size}`}>
                 Size {size}
               </VuiButtonSecondary>
             </VuiFlexItem>
@@ -64,7 +65,7 @@ export const Sizes = () => {
         <VuiFlexContainer>
           {BUTTON_SIZE.map((size) => (
             <VuiFlexItem grow={false} key={size}>
-              <VuiButtonTertiary icon={icon} color="primary" size={size} isLoading={isLoading}>
+              <VuiButtonTertiary icon={icon} color="primary" size={size} isLoading={isLoading} title={`Size ${size}`}>
                 Size {size}
               </VuiButtonTertiary>
             </VuiFlexItem>
