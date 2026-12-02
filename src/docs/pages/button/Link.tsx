@@ -28,6 +28,7 @@ export const Link = () => {
         onMouseOver={() => console.log("mouse over")}
         onMouseOut={() => console.log("mouse out")}
         isDisabled={isDisabled}
+        disabledReason="Explains why the button is disabled"
       >
         Visit Vectara.com
       </VuiButtonPrimary>

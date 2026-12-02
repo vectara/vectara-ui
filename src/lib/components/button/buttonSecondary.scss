@@ -1,7 +1,7 @@
 @use "sass:map";
 
 .vuiButtonSecondary {
-  &:hover {
+  &:not(.vuiBaseButton-isDisabled):hover {
     box-shadow: $shadowSmallEnd;
   }
 }

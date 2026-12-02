@@ -40,6 +40,7 @@ export const IconButton = () => {
               icon={icon}
               color={color}
               isDisabled={isDisabled}
+              disabledReason="Explains why the button is disabled"
               onClick={() => console.log("click")}
               onMouseOver={() => console.log("mouse over")}
               onMouseOut={() => console.log("mouse out")}
@@ -59,6 +60,7 @@ export const IconButton = () => {
               color="primary"
               size={size}
               isDisabled={isDisabled}
+              disabledReason="Explains why the button is disabled"
             />
           </VuiFlexItem>
         ))}
@@ -73,6 +75,7 @@ export const IconButton = () => {
               <VuiIconButton
                 isSelected
                 isDisabled={isDisabled}
+                disabledReason="Explains why the button is disabled"
                 aria-label="Button with selected state"
                 icon={icon}
                 color={color}
@@ -100,6 +103,7 @@ export const IconButton = () => {
               href="https://vectara.com"
               target="_blank"
               isDisabled={isDisabled}
+              disabledReason="Explains why the button is disabled"
               icon={
                 <VuiIcon>
                   <BiLinkExternal />

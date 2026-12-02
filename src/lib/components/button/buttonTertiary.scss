@@ -4,7 +4,7 @@
   padding-left: $sizeXs;
   padding-right: $sizeXs;
 
-  &:hover {
+  &:not(.vuiBaseButton-isDisabled):hover {
     text-decoration: underline;
   }
 }

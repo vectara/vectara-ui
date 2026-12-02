@@ -1,4 +1,4 @@
-import { ReactElement, ReactNode, forwardRef } from "react";
+import { ReactElement, ReactNode, forwardRef, useId } from "react";
 import classNames from "classnames";
 import { getTrackingProps } from "../../utils/getTrackingProps";
 import { BUTTON_SIZE } from "./types";
@@ -7,6 +7,7 @@ import { useVuiContext } from "../context/Context";
 import { VuiSpinner } from "../spinner/Spinner";
 import { SPINNER_COLOR } from "../spinner/types";
 import { VuiTooltip } from "../tooltip/Tooltip";
+import { DisabledReason, createButtonTip, preventDisabledActivation } from "./disabledReason";
 
 const alignToClassMap = {
   left: "vuiBaseButton--alignLeft",
@@ -32,6 +33,8 @@ export type BaseButtonProps = {
   isSelected?: boolean;
   isInert?: boolean;
   isDisabled?: boolean;
+  // Explains why the button is disabled, via a tooltip and aria-describedby.
+  disabledReason?: string;
   onClick?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   onMouseOver?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
   onMouseOut?: React.MouseEventHandler<HTMLAnchorElement | HTMLButtonElement>;
@@ -70,6 +73,7 @@ export const BaseButton = forwardRef<HTMLButtonElement | null, Props>(
       tabIndex,
       isInert,
       isDisabled,
+      disabledReason,
       href,
       target,
       track,
@@ -84,6 +88,12 @@ export const BaseButton = forwardRef<HTMLButtonElement | null, Props>(
     ref
   ) => {
     const { createLink } = useVuiContext();
+    const disabledReasonId = useId();
+    const activeDisabledReason = isDisabled ? disabledReason : undefined;
+    const disabledProps = {
+      "aria-disabled": isDisabled || undefined,
+      "aria-describedby": activeDisabledReason ? disabledReasonId : undefined
+    };
 
     const classes = classNames("vuiBaseButton", className, `vuiBaseButton--${size}`, alignToClassMap[align], {
       "vuiBaseButton-isInert": isInert,
@@ -112,7 +122,16 @@ export const BaseButton = forwardRef<HTMLButtonElement | null, Props>(
       // for uploading files and adding a button to trigger it.
 
       button = (
-        <label aria-label={ariaLabel} htmlFor={htmlFor} className={classes} tabIndex={tabIndex} {...rest}>
+        <label
+          aria-label={ariaLabel}
+          htmlFor={htmlFor}
+          className={classes}
+          tabIndex={tabIndex}
+          // Clicking a label activates its control, so block that when disabled.
+          onClick={isDisabled ? preventDisabledActivation : undefined}
+          {...disabledProps}
+          {...rest}
+        >
           {iconContainer}
           {children}
         </label>
@@ -150,13 +169,13 @@ export const BaseButton = forwardRef<HTMLButtonElement | null, Props>(
       });
 
       const props = {
-        onClick,
+        onClick: isDisabled ? preventDisabledActivation : onClick,
         onMouseOver,
         onMouseOut,
         onMouseMove,
         tabIndex,
         type: isSubmit ? "submit" : "button",
-        disabled: isDisabled,
+        ...disabledProps,
         ...rest
       } as const;
 
@@ -168,10 +187,13 @@ export const BaseButton = forwardRef<HTMLButtonElement | null, Props>(
       );
     }
 
-    if (ariaLabel) {
-      return <VuiTooltip tip={ariaLabel}>{button}</VuiTooltip>;
-    }
+    const tip = createButtonTip(ariaLabel, activeDisabledReason);
 
-    return button;
+    return (
+      <>
+        {tip ? <VuiTooltip tip={tip}>{button}</VuiTooltip> : button}
+        {activeDisabledReason && <DisabledReason id={disabledReasonId} disabledReason={activeDisabledReason} />}
+      </>
+    );
   }
 );
