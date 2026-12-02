@@ -1,11 +1,12 @@
 import classNames from "classnames";
-import { ReactElement, forwardRef } from "react";
+import { ReactElement, forwardRef, useId } from "react";
 import { getTrackingProps } from "../../utils/getTrackingProps";
 import { ButtonColor, BUTTON_SIZE } from "./types";
 import { createButtonIcon } from "./createButtonIcon";
 import { LinkProps } from "../link/types";
 import { useVuiContext } from "../context/Context";
 import { Props as TooltipProps, VuiTooltip } from "../tooltip/Tooltip";
+import { DisabledReason, createButtonTip, preventDisabledActivation } from "./disabledReason";
 
 type Props = {
   className?: string;
@@ -23,6 +24,8 @@ type Props = {
   tabIndex?: number;
   isSelected?: boolean;
   isDisabled?: boolean;
+  // Explains why the button is disabled, via a tooltip and aria-describedby.
+  disabledReason?: string;
   tooltip?: {
     darkTheme?: TooltipProps["darkTheme"];
     position?: TooltipProps["position"];
@@ -48,22 +51,27 @@ export const VuiIconButton = forwardRef<HTMLButtonElement | null, Props>(
       tooltip = {},
       isSelected = false,
       isDisabled = false,
+      disabledReason,
       ...rest
     }: Props,
     ref
   ) => {
     const { createLink } = useVuiContext();
+    const disabledReasonId = useId();
+    const activeDisabledReason = isDisabled ? disabledReason : undefined;
 
     const props = {
       className: classNames("vuiIconButton", className, `vuiIconButton--${color}`, `vuiIconButton--${size}`, {
         [`vuiIconButton--${color}-isSelected`]: isSelected,
         "vuiIconButton-isDisabled": isDisabled
       }),
-      onClick,
+      onClick: isDisabled ? preventDisabledActivation : onClick,
       onMouseOver,
       onMouseOut,
       onMouseMove,
       tabIndex,
+      "aria-disabled": isDisabled || undefined,
+      "aria-describedby": activeDisabledReason ? disabledReasonId : undefined,
       ...rest
     };
 
@@ -71,7 +79,8 @@ export const VuiIconButton = forwardRef<HTMLButtonElement | null, Props>(
 
     let iconButton;
 
-    if (href) {
+    // Anchor tags can't be disabled, so render a button instead.
+    if (href && !isDisabled) {
       iconButton = createLink({
         href,
         target,
@@ -81,16 +90,19 @@ export const VuiIconButton = forwardRef<HTMLButtonElement | null, Props>(
       });
     } else {
       iconButton = (
-        <button type="button" {...props} ref={ref} disabled={isDisabled}>
+        <button type="button" {...props} ref={ref}>
           {buttonIcon}
         </button>
       );
     }
 
     return (
-      <VuiTooltip {...tooltip} tip={rest["aria-label"]}>
-        {iconButton}
-      </VuiTooltip>
+      <>
+        <VuiTooltip {...tooltip} tip={createButtonTip(rest["aria-label"], activeDisabledReason)}>
+          {iconButton}
+        </VuiTooltip>
+        {activeDisabledReason && <DisabledReason id={disabledReasonId} disabledReason={activeDisabledReason} />}
+      </>
     );
   }
 );

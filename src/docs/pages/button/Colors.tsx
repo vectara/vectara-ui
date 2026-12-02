@@ -54,6 +54,7 @@ export const Colors = () => {
               <VuiButtonPrimary
                 isSelected={isSelected}
                 isDisabled={isDisabled}
+                disabledReason="Explains why the button is disabled"
                 isInert={isInert}
                 icon={icon}
                 color={color}
@@ -74,6 +75,7 @@ export const Colors = () => {
               <VuiButtonSecondary
                 isSelected={isSelected}
                 isDisabled={isDisabled}
+                disabledReason="Explains why the button is disabled"
                 isInert={isInert}
                 icon={icon}
                 color={color}
@@ -94,6 +96,7 @@ export const Colors = () => {
               <VuiButtonTertiary
                 isSelected={isSelected}
                 isDisabled={isDisabled}
+                disabledReason="Explains why the button is disabled"
                 isInert={isInert}
                 icon={icon}
                 color={color}

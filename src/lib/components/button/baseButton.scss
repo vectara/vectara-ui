@@ -41,13 +41,14 @@
   justify-content: flex-end;
 }
 
-.vuiBaseButton-isInert,
-.vuiBaseButton-isDisabled {
+.vuiBaseButton-isInert {
   cursor: default;
   pointer-events: none;
 }
 
+// Disabled buttons still receive pointer events so they can show why they're disabled.
 .vuiBaseButton-isDisabled {
+  cursor: not-allowed;
   opacity: 0.5;
 }
 

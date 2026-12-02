@@ -44,7 +44,7 @@ $color: (
     color: rgb(#{map.get($colorValue, "color")});
     background-color: rgba(#{map.get($colorValue, "background-color")}, 0);
 
-    &:hover {
+    &:not(.vuiIconButton-isDisabled):hover {
       background-color: rgba(#{map.get($colorValue, "background-color")}, 0.1);
     }
 
@@ -54,9 +54,9 @@ $color: (
   }
 }
 
+// Disabled buttons still receive pointer events so they can show why they're disabled.
 .vuiIconButton-isDisabled {
-  cursor: default;
-  pointer-events: none;
+  cursor: not-allowed;
   opacity: 0.5;
 }
 
