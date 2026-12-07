@@ -13,7 +13,7 @@ import {
   VuiIcon,
   VuiIconButton
 } from "../../../lib";
-import { BiDotsHorizontalRounded } from "react-icons/bi";
+import { EllipsisIcon } from "lucide-react";
 
 const headerSizeOptions = [
   { text: "Extra small (xs)", value: "xs" },
@@ -107,7 +107,7 @@ export const Accordion = () => {
                   aria-label="More options"
                   icon={
                     <VuiIcon>
-                      <BiDotsHorizontalRounded />
+                      <EllipsisIcon />
                     </VuiIcon>
                   }
                   color="neutral"

@@ -1,4 +1,4 @@
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import { VuiIcon, VuiText } from "../../../lib";
 
 export const InlineText = () => {
@@ -7,7 +7,7 @@ export const InlineText = () => {
       <p>
         Here's some text inline with an icon{" "}
         <VuiIcon size="s">
-          <BiStar />
+          <StarIcon />
         </VuiIcon>
       </p>
     </VuiText>

@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { BiLogOut, BiTransferAlt, BiUser } from "react-icons/bi";
+import { ArrowLeftRightIcon, LogOutIcon, UserIcon } from "lucide-react";
 import {
   OptionListItem,
   VuiAccountButton,
@@ -22,7 +22,7 @@ export const AccountButton = () => {
       testId: "switchOption",
       icon: (
         <VuiIcon>
-          <BiTransferAlt />
+          <ArrowLeftRightIcon />
         </VuiIcon>
       )
     },
@@ -33,7 +33,7 @@ export const AccountButton = () => {
       testId: "signOutOption",
       icon: (
         <VuiIcon>
-          <BiLogOut />
+          <LogOutIcon />
         </VuiIcon>
       )
     }
@@ -70,7 +70,7 @@ export const AccountButton = () => {
             onClick={() => accountButtonRef.current?.closeMenu()}
             icon={
               <VuiIcon>
-                <BiUser />
+                <UserIcon />
               </VuiIcon>
             }
           >

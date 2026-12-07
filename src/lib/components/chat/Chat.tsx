@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BiChat, BiExpand, BiExpandVertical, BiPaperPlane, BiX } from "react-icons/bi";
+import { ChevronsUpDownIcon, Maximize2Icon, MessagesSquareIcon, SendIcon, XIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -29,10 +29,10 @@ type Props = {
 };
 
 const chatStyleToIconMap = {
-  closed: <BiX />,
-  condensed: <BiExpandVertical />,
-  tall: <BiExpand />,
-  fullScreen: <BiX />
+  closed: <XIcon />,
+  condensed: <ChevronsUpDownIcon />,
+  tall: <Maximize2Icon />,
+  fullScreen: <XIcon />
 } as const;
 
 const chatStyleToAriaLabelMap = {
@@ -179,7 +179,7 @@ export const VuiChat = ({
         <VuiFlexContainer alignItems="center" spacing="s">
           <VuiFlexItem shrink={false} grow={false}>
             <VuiIcon size="s">
-              <BiChat />
+              <MessagesSquareIcon />
             </VuiIcon>
           </VuiFlexItem>
 
@@ -203,7 +203,7 @@ export const VuiChat = ({
               <VuiFlexContainer alignItems="center" spacing="s">
                 <VuiFlexItem shrink={false} grow={false}>
                   <VuiIcon size="s">
-                    <BiChat />
+                    <MessagesSquareIcon />
                   </VuiIcon>
                 </VuiFlexItem>
 
@@ -296,7 +296,7 @@ export const VuiChat = ({
                 aria-label="Send message"
                 icon={
                   <VuiIcon>
-                    <BiPaperPlane />
+                    <SendIcon />
                   </VuiIcon>
                 }
                 color="primary"

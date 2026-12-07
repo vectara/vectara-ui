@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { BiChevronDown, BiChevronRight } from "react-icons/bi";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { VuiIcon } from "../icon/Icon";
@@ -76,7 +76,7 @@ export const VuiCard = ({
           >
             <VuiFlexContainer alignItems="center" justifyContent="start" spacing="xs">
               <VuiIcon size="m" color="neutral" className="vuiCard__expandableIcon">
-                {isExpanded ? <BiChevronDown /> : <BiChevronRight />}
+                {isExpanded ? <ChevronDownIcon /> : <ChevronRightIcon />}
               </VuiIcon>
               <VuiFlexItem className="vuiCard__expandableHeader" grow={1}>
                 {header}

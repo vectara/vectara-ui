@@ -10,6 +10,21 @@
   display: inline-block;
 }
 
+// Lucide icons draw at a 1.5px stroke whatever their size.
+svg.lucide {
+  stroke-width: 1.5px;
+
+  * {
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+// Like react-icons, an icon outside VuiIcon sizes to the surrounding text.
+svg.lucide:not(.vuiIcon__inner) {
+  width: 1em;
+  height: 1em;
+}
+
 $color: (
   accent: (
     "icon": var(--vui-color-accent-shade),

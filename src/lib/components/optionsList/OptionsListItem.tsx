@@ -1,5 +1,5 @@
 import { cloneElement } from "react";
-import { BiCheck } from "react-icons/bi";
+import { CheckIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -56,7 +56,7 @@ export const VuiOptionsListItem = <T extends unknown = unknown>({
       {isSelectable && (
         <VuiFlexItem grow={false}>
           <VuiIcon className={isSelected ? "" : "vuiOptionsListItem__selected--unselected"} color="subdued" size="s">
-            <BiCheck />
+            <CheckIcon />
           </VuiIcon>
         </VuiFlexItem>
       )}

@@ -1,4 +1,4 @@
-import { BiRadioCircle, BiSolidUpArrowAlt } from "react-icons/bi";
+import { ArrowUpIcon, CircleIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiIcon } from "../icon/Icon";
 import { Column, OnSort, Row } from "./types";
@@ -51,7 +51,7 @@ export const VuiTableHeaderCell = <T extends Row>({ column, onSort, sortDirectio
           <button className="vuiTableHeaderCell--sortable" onClick={handleSort} aria-label={ariaLabel} type="button">
             <div className="vuiTableHeaderCell__label">{header.render ? header.render() : name}</div>
             <VuiIcon className={iconClasses} size="s" color={sortDirection === "none" ? "subdued" : "neutral"}>
-              {sortDirection === "none" ? <BiRadioCircle /> : <BiSolidUpArrowAlt />}
+              {sortDirection === "none" ? <CircleIcon /> : <ArrowUpIcon />}
             </VuiIcon>
           </button>
         </VuiTooltip>

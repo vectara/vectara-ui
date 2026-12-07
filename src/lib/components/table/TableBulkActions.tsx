@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 import { VuiOptionsList } from "../optionsList/OptionsList";
 import { VuiPopover } from "../popover/Popover";
 import { VuiIcon } from "../icon/Icon";
@@ -41,7 +41,7 @@ export const VuiTableBulkActions = <T extends Row>({ selectedRows, actions }: Pr
             data-testid="bulkActionsMenuButton"
             icon={
               <VuiIcon>
-                <BiCaretDown />
+                <ChevronDownIcon />
               </VuiIcon>
             }
           >

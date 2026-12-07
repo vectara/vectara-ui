@@ -1,7 +1,7 @@
 import { MouseEvent } from "react";
 import classNames from "classnames";
 import { ColorTranslator } from "colortranslator";
-import { BiCheck, BiX } from "react-icons/bi";
+import { CheckIcon, XIcon } from "lucide-react";
 import { getTrackingProps } from "../../utils/getTrackingProps";
 import { useVuiContext } from "../context/Context";
 import { LinkProps } from "../link/types";
@@ -82,7 +82,7 @@ export const VuiBadge = ({
       {isSelected && (
         <VuiFlexItem>
           <VuiIcon size="xs" color="inherit" className="vuiBadge__icon">
-            <BiCheck />
+            <CheckIcon />
           </VuiIcon>
         </VuiFlexItem>
       )}
@@ -105,7 +105,7 @@ export const VuiBadge = ({
             }}
             icon={
               <VuiIcon size="xs">
-                <BiX />
+                <XIcon />
               </VuiIcon>
             }
           />

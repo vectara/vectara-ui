@@ -1,4 +1,4 @@
-import { BiTrash } from "react-icons/bi";
+import { Trash2Icon } from "lucide-react";
 import { VuiButtonSecondary, VuiIcon } from "../../../lib";
 
 export const Truncate = () => {
@@ -9,7 +9,7 @@ export const Truncate = () => {
         truncate
         icon={
           <VuiIcon>
-            <BiTrash />
+            <Trash2Icon />
           </VuiIcon>
         }
       >

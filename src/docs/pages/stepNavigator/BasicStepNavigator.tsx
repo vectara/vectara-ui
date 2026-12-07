@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { BiLink, BiLock, BiMessageRounded, BiPencil, BiShow, BiSolidMagicWand } from "react-icons/bi";
+import { EyeIcon, LinkIcon, LockIcon, MessageCircleIcon, PencilIcon, WandSparklesIcon } from "lucide-react";
 import { VuiSpacer, VuiStepNavigator, VuiToggle, StepNavigatorSteps } from "../../../lib";
 
 const steps: StepNavigatorSteps = [
-  { id: "branding", title: "Branding", icon: <BiPencil />, isComplete: true },
-  { id: "welcome", title: "Welcome", icon: <BiMessageRounded />, isComplete: true },
-  { id: "prompts", title: "Suggested prompts", icon: <BiSolidMagicWand />, hasErrors: true },
-  { id: "events", title: "Event visibility", icon: <BiShow /> },
-  { id: "access", title: "Access & SSO", icon: <BiLock /> },
-  { id: "url", title: "Public URL", icon: <BiLink /> }
+  { id: "branding", title: "Branding", icon: <PencilIcon />, isComplete: true },
+  { id: "welcome", title: "Welcome", icon: <MessageCircleIcon />, isComplete: true },
+  { id: "prompts", title: "Suggested prompts", icon: <WandSparklesIcon />, hasErrors: true },
+  { id: "events", title: "Event visibility", icon: <EyeIcon /> },
+  { id: "access", title: "Access & SSO", icon: <LockIcon /> },
+  { id: "url", title: "Public URL", icon: <LinkIcon /> }
 ];
 
 export const BasicStepNavigator = () => {

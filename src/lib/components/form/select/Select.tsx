@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { VuiIcon } from "../../icon/Icon";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 import { forwardRef } from "react";
 
 const SIZE = ["s", "m", "l"] as const;
@@ -50,7 +50,7 @@ export const VuiSelect = forwardRef<HTMLSelectElement | null, Props>(
 
         <div className="vuiSelect__caret">
           <VuiIcon color="subdued" size={sizeToIconSizeMap[size]}>
-            <BiCaretDown />
+            <ChevronDownIcon />
           </VuiIcon>
         </div>
       </div>

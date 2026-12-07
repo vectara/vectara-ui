@@ -1,4 +1,4 @@
-import { BiCheck } from "react-icons/bi";
+import { CheckIcon } from "lucide-react";
 import { VuiFlexContainer, VuiList, VuiFlexItem, VuiSpinner, VuiIcon, VuiText, VuiTextColor } from "../../../lib";
 
 export const List = () => {
@@ -10,7 +10,7 @@ export const List = () => {
         <VuiFlexContainer alignItems="center" spacing="s">
           <VuiFlexItem>
             <VuiIcon color="success" size="s">
-              <BiCheck />
+              <CheckIcon />
             </VuiIcon>
           </VuiFlexItem>
 

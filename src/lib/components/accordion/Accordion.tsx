@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { BiChevronDown, BiChevronRight } from "react-icons/bi";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { VuiIcon } from "../icon/Icon";
@@ -58,7 +58,7 @@ export const VuiAccordion = ({
       <VuiFlexContainer alignItems="center" justifyContent="start" spacing="xxs">
         <VuiFlexItem grow={false} shrink={false}>
           <VuiIcon size="m" color="neutral">
-            {isOpen ? <BiChevronDown /> : <BiChevronRight />}
+            {isOpen ? <ChevronDownIcon /> : <ChevronRightIcon />}
           </VuiIcon>
         </VuiFlexItem>
 

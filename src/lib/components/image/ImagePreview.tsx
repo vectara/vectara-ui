@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FocusOn } from "react-focus-on";
-import { BiX, BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "lucide-react";
 import { VuiIconButton } from "../button/IconButton";
 import { VuiIcon } from "../icon/Icon";
 import { VuiPortal } from "../portal/Portal";
@@ -99,7 +99,7 @@ export const VuiImagePreview = ({ images, initialIndex = 0, isOpen, onClose, cla
                                 size="s"
                                 icon={
                                   <VuiIcon size="m" color="empty">
-                                    <BiChevronLeft />
+                                    <ChevronLeftIcon />
                                   </VuiIcon>
                                 }
                                 tooltip={{
@@ -120,7 +120,7 @@ export const VuiImagePreview = ({ images, initialIndex = 0, isOpen, onClose, cla
                                 size="s"
                                 icon={
                                   <VuiIcon size="m" color="empty">
-                                    <BiChevronRight />
+                                    <ChevronRightIcon />
                                   </VuiIcon>
                                 }
                                 tooltip={{
@@ -153,7 +153,7 @@ export const VuiImagePreview = ({ images, initialIndex = 0, isOpen, onClose, cla
                           color="neutral"
                           icon={
                             <VuiIcon size="l" color="empty">
-                              <BiX />
+                              <XIcon />
                             </VuiIcon>
                           }
                           tooltip={{

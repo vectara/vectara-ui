@@ -1,4 +1,4 @@
-import { BiHelpCircle } from "react-icons/bi";
+import { CircleHelpIcon } from "lucide-react";
 import { VuiIcon } from "../icon/Icon";
 import { Props as TooltipProps, VuiTooltip } from "./Tooltip";
 
@@ -12,7 +12,7 @@ export const VuiInfoTooltip = (props: Props) => {
   return (
     <VuiTooltip {...rest}>
       <VuiIcon color={color} size="s">
-        {icon ? icon : <BiHelpCircle />}
+        {icon ? icon : <CircleHelpIcon />}
       </VuiIcon>
     </VuiTooltip>
   );

@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { BiRightArrowAlt, BiLeftArrowAlt } from "react-icons/bi";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { VuiIconButton, VuiFlexContainer, VuiFlexItem, VuiIcon, VuiTitle, VuiAppContent, VuiSpacer } from "../lib";
 import { Page as PageType, paths } from "./pages";
 import { Example } from "./components/Example";
@@ -36,7 +36,7 @@ export const Page = ({ page }: { page: PageType }) => {
                 aria-label="Go to previous example"
                 icon={
                   <VuiIcon>
-                    <BiLeftArrowAlt />
+                    <ArrowLeftIcon />
                   </VuiIcon>
                 }
                 color="neutral"
@@ -49,7 +49,7 @@ export const Page = ({ page }: { page: PageType }) => {
                 aria-label="Go to next example"
                 icon={
                   <VuiIcon>
-                    <BiRightArrowAlt />
+                    <ArrowRightIcon />
                   </VuiIcon>
                 }
                 color="neutral"

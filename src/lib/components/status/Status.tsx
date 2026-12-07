@@ -1,4 +1,4 @@
-import { BiCheck, BiError, BiInfoCircle, BiSolidHand } from "react-icons/bi";
+import { CheckIcon, HandIcon, InfoIcon, TriangleAlertIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { AlignItemsPosition, FlexSpacing } from "../flex/types";
@@ -21,10 +21,10 @@ const statusToColor = {
 } as const;
 
 const statusToIcon = {
-  error: <BiError />,
-  warning: <BiSolidHand />,
-  success: <BiCheck />,
-  info: <BiInfoCircle />
+  error: <TriangleAlertIcon />,
+  warning: <HandIcon />,
+  success: <CheckIcon />,
+  info: <InfoIcon />
 } as const;
 
 export const VuiStatus = ({ status, label, gap = "xs", align = "center" }: Props) => {
