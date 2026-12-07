@@ -38,8 +38,7 @@ $tableResponsiveBreakpointSmall: 500px;
 
     &.vuiTableRow-isBeingActedUpon,
     &:not(.vuiTableRow--inert):hover {
-      box-shadow: $shadowSmallEnd;
-      border-bottom-color: transparent;
+      background-color: var(--vui-color-light-shade);
     }
 
     &:last-child {

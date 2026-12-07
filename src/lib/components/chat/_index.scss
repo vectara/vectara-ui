@@ -27,7 +27,7 @@ $minChatWidth: 600px;
   color: var(--vui-color-text);
   background-color: var(--vui-color-primary-background);
   border: 1px solid var(--vui-color-border-medium);
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  box-shadow: $shadowSmallEnd;
   transition: all $transitionSpeed;
   animation: popUp 0.4s cubic-bezier(0.5, 0, 0.5, 1) 1;
 
@@ -105,7 +105,7 @@ $minChatWidth: 600px;
   font-size: $fontSizeStandard;
   color: var(--vui-color-text);
   background-color: var(--vui-color-primary-background);
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  box-shadow: $shadowSmallEnd;
   // Ensure shadow overlaps on top of conversation.
   z-index: 2;
 }
@@ -146,5 +146,5 @@ $minChatWidth: 600px;
   overflow-y: auto;
   background-color: var(--vui-color-empty-shade);
   border: 1px solid var(--vui-color-border-medium);
-  box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  box-shadow: $shadowSmallEnd;
 }
