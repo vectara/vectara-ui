@@ -67,14 +67,16 @@ $tableResponsiveBreakpointSmall: 500px;
   }
 
   & > thead > tr > th {
-    font-size: $fontSizeStandard;
-    font-weight: $fontWeightBold;
+    font-size: $fontSizeSmall;
+    font-weight: $fontWeightStrong;
+    color: var(--vui-color-subdued-shade);
     padding: $sizeXxs;
     // Browsers center header text by default, which misaligns headers that wrap.
     text-align: left;
   }
 
   & > tbody > tr > td {
+    height: 40px;
     font-size: $fontSizeStandard;
     padding: $sizeXxs;
     vertical-align: middle;
@@ -84,6 +86,20 @@ $tableResponsiveBreakpointSmall: 500px;
 
 .vuiTableHeader__responsiveSelectAllCheckbox {
   display: none;
+}
+
+// Row actions appear on hover or focus, on devices that can hover.
+@media (hover: hover) {
+  .vuiTable > tbody > tr > .vuiTableRowActions > * {
+    opacity: 0;
+    transition: opacity $transitionSpeed;
+  }
+
+  .vuiTable > tbody > tr:hover > .vuiTableRowActions > *,
+  .vuiTable > tbody > tr:focus-within > .vuiTableRowActions > *,
+  .vuiTable > tbody > tr.vuiTableRow-isBeingActedUpon > .vuiTableRowActions > * {
+    opacity: 1;
+  }
 }
 
 .vuiTableCell__label {

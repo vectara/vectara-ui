@@ -93,6 +93,27 @@ $color: (
   }
 }
 
+.vuiBadge--success,
+.vuiBadge--warning,
+.vuiBadge--danger {
+  border-radius: $radiusPill;
+
+  .vuiBadge__content::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    vertical-align: middle;
+  }
+}
+
+.vuiBadge--neutral {
+  border-radius: $radiusTag;
+}
+
 // Background and text colors are applied inline.
 .vuiBadge--custom {
   border: 1px solid transparent;
