@@ -19,7 +19,8 @@
 }
 
 .vuiPanel--default {
-  background-color: var(--vui-color-light-shade);
+  background-color: var(--vui-color-empty-shade);
+  border: 1px solid var(--vui-color-border-light);
 }
 
 .vuiPanel--transparent {

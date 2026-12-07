@@ -64,6 +64,10 @@
   }
 }
 
+.vuiCard__header .vuiTitle {
+  font-weight: $fontWeightStrong;
+}
+
 .vuiCard__header {
   display: flex;
   flex-direction: column;
