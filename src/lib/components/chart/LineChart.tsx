@@ -11,13 +11,15 @@ import {
   YAxis
 } from "recharts";
 import { PatchColor } from "../patch/VuiPatch";
+import { ChartEmptyState } from "./ChartEmptyState";
 import { getChartColor, getChartColorByIndex } from "./palette";
 import {
   chartAxisLineStyle,
   chartLegendProps,
   chartTickStyle,
   chartTooltipProps,
-  chartValueAxisMargin
+  chartValueAxisMargin,
+  chartGridProps
 } from "./chartTheme";
 import { ValueAxis, maxIntervalsForHeight, valueAxisProps, valueExtent } from "./valueAxis";
 
@@ -98,7 +100,7 @@ export const VuiLineChart = ({
 
   const axes = (
     <>
-      {showGrid && <CartesianGrid stroke="var(--vui-color-border-light)" vertical={false} />}
+      {showGrid && <CartesianGrid {...chartGridProps} vertical={false} />}
       <XAxis dataKey={categoryKey} tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} />
       <YAxis tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} {...yAxisProps} />
       {showTooltip && (
@@ -126,6 +128,14 @@ export const VuiLineChart = ({
       activeDot: { r: 5 }
     };
   };
+
+  if (data.length === 0) {
+    return (
+      <div className="vuiLineChart" {...rest}>
+        <ChartEmptyState height={height} />
+      </div>
+    );
+  }
 
   return (
     <div className="vuiLineChart" {...rest}>

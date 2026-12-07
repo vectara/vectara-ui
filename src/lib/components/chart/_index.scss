@@ -17,3 +17,22 @@
   display: inline-block;
   line-height: 0;
 }
+
+.vuiChartEmptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  // Faint dashed rows echo the gridlines of a populated chart.
+  background-image: repeating-linear-gradient(to right, var(--vui-color-empty-shade) 0 4px, transparent 4px 7px),
+    repeating-linear-gradient(to bottom, transparent 0 63px, var(--vui-color-border-light) 63px 64px);
+}
+
+.vuiChartEmptyState__message {
+  padding: $sizeXxs $sizeS;
+  border: 1px solid var(--vui-color-border-light);
+  border-radius: $radiusPill;
+  background-color: var(--vui-color-empty-shade);
+  color: var(--vui-color-subdued-shade);
+  font-size: $fontSizeSmall;
+}

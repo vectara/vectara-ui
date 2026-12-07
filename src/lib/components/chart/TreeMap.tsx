@@ -37,11 +37,28 @@ type CellProps = {
 
 // Leaves render as palette-colored cells separated by a stroke; parent blocks
 // render as an outline that delineates the group its children fill.
-const TreeMapCell = ({ x = 0, y = 0, width = 0, height = 0, depth = 0, name = "", fill = "", leafDepth = 1 }: CellProps) => {
+const TreeMapCell = ({
+  x = 0,
+  y = 0,
+  width = 0,
+  height = 0,
+  depth = 0,
+  name = "",
+  fill = "",
+  leafDepth = 1
+}: CellProps) => {
   if (depth === leafDepth) {
     return (
       <g>
-        <rect x={x} y={y} width={width} height={height} fill={fill} stroke="var(--vui-color-empty-shade)" strokeWidth={1.5} />
+        <rect
+          x={x}
+          y={y}
+          width={width}
+          height={height}
+          fill={fill}
+          stroke="var(--vui-color-empty-shade)"
+          strokeWidth={1.5}
+        />
         {width > 50 && height > 22 && (
           <text x={x + 6} y={y + 16} fill="var(--vui-color-empty-shade)" fontSize={11} fontWeight={600}>
             {name}
@@ -52,7 +69,17 @@ const TreeMapCell = ({ x = 0, y = 0, width = 0, height = 0, depth = 0, name = ""
   }
 
   if (depth >= 1) {
-    return <rect x={x} y={y} width={width} height={height} fill="none" stroke="var(--vui-color-dark-shade)" strokeWidth={2} />;
+    return (
+      <rect
+        x={x}
+        y={y}
+        width={width}
+        height={height}
+        fill="none"
+        stroke="var(--vui-color-dark-shade)"
+        strokeWidth={2}
+      />
+    );
   }
 
   return null;
@@ -97,7 +124,12 @@ export const VuiTreeMap = ({
   return (
     <div className="vuiTreeMap" {...rest}>
       <ResponsiveContainer width="100%" height={height}>
-        <Treemap data={treeData} dataKey="value" isAnimationActive={false} content={<TreeMapCell leafDepth={leafDepth} />}>
+        <Treemap
+          data={treeData}
+          dataKey="value"
+          isAnimationActive={false}
+          content={<TreeMapCell leafDepth={leafDepth} />}
+        >
           {showTooltip && <Tooltip {...chartTooltipProps} />}
         </Treemap>
       </ResponsiveContainer>
