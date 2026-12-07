@@ -23,6 +23,12 @@
   overflow: auto;
 }
 
+// PrismJS's theme sets its own monospace stack on language-* elements; the doubled class outranks it.
+.vuiCode.vuiCode,
+.vuiCodePre .vuiCode[class*="language-"] {
+  font-family: var(--vui-font-family-monospace);
+}
+
 .vuiCode {
   display: block;
   width: 100%;
