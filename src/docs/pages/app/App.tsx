@@ -20,7 +20,7 @@ import {
 import { Layout } from "./Layout";
 import { AltLayout } from "./AltLayout";
 import "./appExample.scss";
-import { BiMenu } from "react-icons/bi";
+import { MenuIcon } from "lucide-react";
 
 const paddingOptions = [
   { text: "none", value: "none" },
@@ -80,7 +80,7 @@ export const App = () => {
           }}
           icon={
             <VuiIcon>
-              <BiMenu />
+              <MenuIcon />
             </VuiIcon>
           }
         />

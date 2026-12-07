@@ -2,7 +2,7 @@ import { VuiLabel } from "../form/label/Label";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { FormGroupProps } from "./types";
 import { VuiInfoTooltip } from "../tooltip/InfoTooltip";
-import { BiError } from "react-icons/bi";
+import { TriangleAlertIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiTextColor } from "../typography/TextColor";
 
@@ -47,7 +47,7 @@ export const VuiInlineFormGroup = ({
 
           {helpText && <VuiInfoTooltip tip={helpText} id={ariaDescribedByLabel} />}
 
-          {hasErrors && <VuiInfoTooltip color="danger" icon={<BiError />} tip={errorMessages} />}
+          {hasErrors && <VuiInfoTooltip color="danger" icon={<TriangleAlertIcon />} tip={errorMessages} />}
         </VuiFlexContainer>
       )}
 

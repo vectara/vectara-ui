@@ -1,4 +1,4 @@
-import { BiError, BiListUl } from "react-icons/bi";
+import { ListIcon, TriangleAlertIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -41,7 +41,7 @@ export const VuiChatTurn = ({ turn, isInspectionEnabled, setInspectedTurn, onRet
               color="neutral"
               icon={
                 <VuiIcon size="s">
-                  <BiListUl />
+                  <ListIcon />
                 </VuiIcon>
               }
               onClick={() => setInspectedTurn(turn)}
@@ -70,7 +70,7 @@ export const VuiChatTurn = ({ turn, isInspectionEnabled, setInspectedTurn, onRet
             <VuiFlexContainer alignItems="center" spacing="xs">
               <VuiFlexItem grow={false}>
                 <VuiIcon color="subdued">
-                  <BiError />
+                  <TriangleAlertIcon />
                 </VuiIcon>
               </VuiFlexItem>
 

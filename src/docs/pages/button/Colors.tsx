@@ -1,4 +1,4 @@
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import {
   BUTTON_COLOR,
   VuiButtonPrimary,
@@ -21,7 +21,7 @@ export const Colors = () => {
 
   const icon = (
     <VuiIcon>
-      <BiStar />
+      <StarIcon />
     </VuiIcon>
   );
 

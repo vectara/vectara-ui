@@ -23,6 +23,12 @@
   overflow: auto;
 }
 
+// PrismJS's theme sets its own monospace stack on language-* elements; the doubled class outranks it.
+.vuiCode.vuiCode,
+.vuiCodePre .vuiCode[class*="language-"] {
+  font-family: var(--vui-font-family-monospace);
+}
+
 .vuiCode {
   display: block;
   width: 100%;
@@ -54,7 +60,7 @@ $fullscreenMargin: $sizeM;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
   border-radius: $sizeXxs;
-  box-shadow: rgba(57, 57, 75, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+  box-shadow: $shadowModal;
   // Transition in and out. The JS keeps this mounted until the transition completes.
   transform: translateY(12px);
   opacity: 0;

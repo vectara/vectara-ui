@@ -1,21 +1,21 @@
 import { useState } from "react";
 import {
-  BiBook,
-  BiBrain,
-  BiBulb,
-  BiCreditCard,
-  BiData,
-  BiError,
-  BiHeart,
-  BiHistory,
-  BiHome,
-  BiKey,
-  BiLineChart,
-  BiLogOut,
-  BiRightArrowAlt,
-  BiUser,
-  BiWrench
-} from "react-icons/bi";
+  ArrowRightIcon,
+  BookIcon,
+  BrainIcon,
+  ChartLineIcon,
+  CreditCardIcon,
+  DatabaseIcon,
+  HeartIcon,
+  HistoryIcon,
+  HomeIcon,
+  KeyIcon,
+  LightbulbIcon,
+  LogOutIcon,
+  TriangleAlertIcon,
+  UserIcon,
+  WrenchIcon
+} from "lucide-react";
 import {
   VuiAppSideNav,
   VuiAppSideNavLink,
@@ -44,7 +44,7 @@ const AccountButton = () => {
       testId: "profileOption",
       icon: (
         <VuiIcon>
-          <BiUser />
+          <UserIcon />
         </VuiIcon>
       )
     },
@@ -55,7 +55,7 @@ const AccountButton = () => {
       testId: "signOutOption",
       icon: (
         <VuiIcon>
-          <BiLogOut />
+          <LogOutIcon />
         </VuiIcon>
       )
     }
@@ -91,7 +91,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
         <VuiFlexItem grow={1} shrink={0}>
           <VuiAppSideNavLink
             name="Home"
-            iconBefore={<BiHome />}
+            iconBefore={<HomeIcon />}
             data-testid="navHome"
             onClick={() => setActiveItem("home")}
             isSelected={activeItem === "home"}
@@ -107,7 +107,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
             }}
             icon={
               <VuiIcon>
-                <BiHistory />
+                <HistoryIcon />
               </VuiIcon>
             }
           />
@@ -119,7 +119,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <VuiAppSideNavGroup title="Build">
         <VuiAppSideNavLink
           name="Agents"
-          iconBefore={<BiBrain />}
+          iconBefore={<BrainIcon />}
           data-testid="navAgents"
           onClick={() => setActiveItem("agents")}
           isSelected={activeItem === "agents"}
@@ -127,7 +127,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="Corpora"
-          iconBefore={<BiData />}
+          iconBefore={<DatabaseIcon />}
           data-testid="navCorpora"
           onClick={() => setActiveItem("corpora")}
           isSelected={activeItem === "corpora"}
@@ -135,7 +135,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="Tools"
-          iconBefore={<BiWrench />}
+          iconBefore={<WrenchIcon />}
           data-testid="navTools"
           onClick={() => setActiveItem("tools")}
           isSelected={activeItem === "tools"}
@@ -143,7 +143,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="LLMs"
-          iconBefore={<BiBulb />}
+          iconBefore={<LightbulbIcon />}
           data-testid="navLlms"
           onClick={() => setActiveItem("llms")}
           isSelected={activeItem === "llms"}
@@ -155,7 +155,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <VuiAppSideNavGroup title="Collaborate">
         <VuiAppSideNavLink
           name="API keys"
-          iconBefore={<BiKey />}
+          iconBefore={<KeyIcon />}
           data-testid="navApiKeys"
           onClick={() => setActiveItem("apiKeys")}
           isSelected={activeItem === "apiKeys"}
@@ -163,7 +163,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="Team"
-          iconBefore={<BiUser />}
+          iconBefore={<UserIcon />}
           data-testid="navTeam"
           onClick={() => setActiveItem("team")}
           isSelected={activeItem === "team"}
@@ -175,7 +175,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
       <VuiAppSideNavGroup title="Manage">
         <VuiAppSideNavLink
           name="Usage"
-          iconBefore={<BiLineChart />}
+          iconBefore={<ChartLineIcon />}
           data-testid="navUsage"
           onClick={() => setActiveItem("usage")}
           isSelected={activeItem === "usage"}
@@ -183,7 +183,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="Billing"
-          iconBefore={<BiCreditCard />}
+          iconBefore={<CreditCardIcon />}
           data-testid="navBilling"
           onClick={() => setActiveItem("billing")}
           isSelected={activeItem === "billing"}
@@ -191,10 +191,10 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
 
         <VuiAppSideNavLink
           name="Health"
-          iconBefore={<BiHeart />}
+          iconBefore={<HeartIcon />}
           data-testid="navHealth"
           iconAfterAlignEnd
-          iconAfter={<BiError />}
+          iconAfter={<TriangleAlertIcon />}
           onClick={() => setActiveItem("health")}
           isSelected={activeItem === "health"}
         />
@@ -208,7 +208,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
           button={
             <VuiAppSideNavLink
               name="Docs"
-              iconBefore={<BiBook />}
+              iconBefore={<BookIcon />}
               data-testid="navDocs"
               onClick={() => setActiveItem("docs")}
               isSelected={activeItem === "docs"}
@@ -225,7 +225,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     <VuiFlexItem>API reference</VuiFlexItem>
                     <VuiFlexItem>
                       <VuiIcon size="s">
-                        <BiRightArrowAlt />
+                        <ArrowRightIcon />
                       </VuiIcon>
                     </VuiFlexItem>
                   </VuiFlexContainer>
@@ -238,7 +238,7 @@ export const Layout = ({ children }: { children: React.ReactNode }) => {
                     <VuiFlexItem>Docs</VuiFlexItem>
                     <VuiFlexItem>
                       <VuiIcon size="s">
-                        <BiRightArrowAlt />
+                        <ArrowRightIcon />
                       </VuiIcon>
                     </VuiFlexItem>
                   </VuiFlexContainer>

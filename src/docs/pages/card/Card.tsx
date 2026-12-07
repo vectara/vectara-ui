@@ -1,4 +1,4 @@
-import { BiPlanet } from "react-icons/bi";
+import { EarthIcon } from "lucide-react";
 import {
   VuiButtonPrimary,
   VuiCard,
@@ -38,7 +38,7 @@ export const Card = () => {
             header={
               <>
                 <VuiIcon color="neutral" size="xl">
-                  <BiPlanet />
+                  <EarthIcon />
                 </VuiIcon>
                 <VuiSpacer size="s" />
                 <VuiTitle size="s">
@@ -66,7 +66,7 @@ export const Card = () => {
             header={
               <>
                 <VuiIcon color="neutral" size="xl">
-                  <BiPlanet />
+                  <EarthIcon />
                 </VuiIcon>
                 <VuiSpacer size="s" />
                 <VuiTitle size="s">
@@ -105,7 +105,7 @@ export const Card = () => {
                         interactive
                         header={
                           <VuiIcon color="neutral" size="xl">
-                            <BiPlanet />
+                            <EarthIcon />
                           </VuiIcon>
                         }
                       />

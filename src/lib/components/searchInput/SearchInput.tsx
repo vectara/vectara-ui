@@ -10,7 +10,7 @@ import {
 } from "react";
 import classNames from "classnames";
 import { VuiIconButton } from "../button/IconButton";
-import { BiSearch, BiX } from "react-icons/bi";
+import { SearchIcon, XIcon } from "lucide-react";
 import { VuiIcon } from "../icon/Icon";
 import { VuiSearchInputSuggestions } from "./SearchInputSuggestions";
 import { SearchSuggestion } from "./types";
@@ -263,7 +263,7 @@ export const VuiSearchInput = ({
             <VuiSpinner size={size === "m" ? "s" : "m"} />
           ) : (
             <VuiIcon color="subdued" size={sizeToIconSizeMap[size]}>
-              <BiSearch />
+              <SearchIcon />
             </VuiIcon>
           )}
         </div>
@@ -274,7 +274,7 @@ export const VuiSearchInput = ({
             className="vuiSearchInput__clearButton"
             icon={
               <VuiIcon>
-                <BiX />
+                <XIcon />
               </VuiIcon>
             }
             onClick={(e) => {

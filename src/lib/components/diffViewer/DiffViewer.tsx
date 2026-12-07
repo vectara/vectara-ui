@@ -1,6 +1,6 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { FocusOn } from "react-focus-on";
-import { BiMinus, BiPlus, BiX } from "react-icons/bi";
+import { MinusIcon, PlusIcon, XIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -142,7 +142,7 @@ const HumanizedView = ({ changes }: { changes: JsonChange[] }) => (
           {change.oldDisplay !== undefined && (
             <VuiFlexItem grow={false}>
               <VuiIcon color="danger" size="s" type="token">
-                <BiMinus />
+                <MinusIcon />
               </VuiIcon>
             </VuiFlexItem>
           )}
@@ -150,7 +150,7 @@ const HumanizedView = ({ changes }: { changes: JsonChange[] }) => (
           {change.newDisplay !== undefined && (
             <VuiFlexItem grow={false}>
               <VuiIcon color="success" size="s" type="token">
-                <BiPlus />
+                <PlusIcon />
               </VuiIcon>
             </VuiFlexItem>
           )}
@@ -284,7 +284,7 @@ export const VuiDiffViewer = ({
                           onClick={() => onClose()}
                           icon={
                             <VuiIcon>
-                              <BiX />
+                              <XIcon />
                             </VuiIcon>
                           }
                           tooltip={{ position: "bottom-end" }}

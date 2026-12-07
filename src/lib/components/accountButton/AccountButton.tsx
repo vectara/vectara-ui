@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useState } from "react";
-import { BiExpandVertical } from "react-icons/bi";
+import { ChevronsUpDownIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiIcon } from "../icon/Icon";
 import { VuiInfoMenu } from "../infoMenu/InfoMenu";
@@ -56,7 +56,7 @@ export const VuiAccountButton = forwardRef<AccountButtonHandle, Props>(
         </div>
 
         <VuiIcon size="s" color="neutral" className="vuiAccountButton__icon">
-          <BiExpandVertical />
+          <ChevronsUpDownIcon />
         </VuiIcon>
       </Button>
     );

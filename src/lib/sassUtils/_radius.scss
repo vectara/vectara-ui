@@ -1,0 +1,6 @@
+// Corner radii, kept separate from spacing so corners can change without moving layout.
+$radiusControl: 6px; // Buttons, inputs, selects, text areas, popovers, menus, tooltips.
+$radiusCard: 8px; // Cards and panels.
+$radiusModal: 12px; // Modals and notifications.
+$radiusPill: 999px; // Status badges.
+$radiusTag: 4px; // Neutral tags and chips.

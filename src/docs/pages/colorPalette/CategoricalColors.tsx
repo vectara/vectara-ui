@@ -1,4 +1,4 @@
-import { BiSolidBookmark } from "react-icons/bi";
+import { BookmarkIcon } from "lucide-react";
 import { VuiCopyButton, VuiFlexContainer, VuiFlexItem, VuiSpacer, VuiText, VuiTextColor } from "../../../lib";
 
 // Categorical colors carry no fixed meaning — the hue just distinguishes one category from another.
@@ -72,7 +72,7 @@ export const CategoricalColors = () => {
                   color: `var(${text})`
                 }}
               >
-                <BiSolidBookmark />
+                <BookmarkIcon />
                 {name}
               </div>
 

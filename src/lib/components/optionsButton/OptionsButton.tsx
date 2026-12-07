@@ -1,4 +1,4 @@
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 import { Props as ButtonPrimaryProps, VuiButtonPrimary } from "../button/ButtonPrimary";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -65,7 +65,7 @@ export const VuiOptionsButton = ({
               isSelected={isOpen}
               icon={
                 <VuiIcon>
-                  <BiCaretDown />
+                  <ChevronDownIcon />
                 </VuiIcon>
               }
             />

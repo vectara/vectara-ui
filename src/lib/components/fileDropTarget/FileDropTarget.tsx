@@ -1,6 +1,6 @@
 import { ReactNode, RefObject, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { BiUpload } from "react-icons/bi";
+import { UploadIcon } from "lucide-react";
 import { VuiScreenBlock } from "../screenBlock/ScreenBlock";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -21,7 +21,7 @@ const defaultMessage: ReactNode = (
   <VuiFlexContainer direction="column" alignItems="center" justifyContent="center">
     <VuiFlexItem>
       <VuiIcon size="xxxl" color="empty">
-        <BiUpload />
+        <UploadIcon />
       </VuiIcon>
     </VuiFlexItem>
 

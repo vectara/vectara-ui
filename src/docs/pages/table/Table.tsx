@@ -14,7 +14,7 @@ import {
 } from "../../../lib";
 import { VuiTable } from "../../../lib/components/table/Table";
 import { createFakePeople, Person } from "./createFakePeople";
-import { BiError, BiTrash } from "react-icons/bi";
+import { Trash2Icon, TriangleAlertIcon } from "lucide-react";
 
 const ROWS_PER_PAGE = 20;
 const people: Person[] = createFakePeople(152);
@@ -244,7 +244,7 @@ export const Table = () => {
       color: "danger" as const,
       icon: (
         <VuiIcon color="danger">
-          <BiTrash />
+          <Trash2Icon />
         </VuiIcon>
       )
     }
@@ -257,7 +257,7 @@ export const Table = () => {
       <>
         <VuiFlexItem grow={false}>
           <VuiIcon color="danger">
-            <BiError />
+            <TriangleAlertIcon />
           </VuiIcon>
         </VuiFlexItem>
 
@@ -306,7 +306,7 @@ export const Table = () => {
             color: "danger" as const,
             icon: (
               <VuiIcon color="danger">
-                <BiTrash />
+                <Trash2Icon />
               </VuiIcon>
             )
           }
@@ -435,9 +435,7 @@ export const Table = () => {
         onReload={onReload}
         statusIndicator={
           hasStatusIndicator ? (
-            <VuiBadge color={isLoading ? "primary" : "success"}>
-              {isLoading ? "Updating" : "Up to date"}
-            </VuiBadge>
+            <VuiBadge color={isLoading ? "primary" : "success"}>{isLoading ? "Updating" : "Up to date"}</VuiBadge>
           ) : undefined
         }
         search={search}

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { BiPaperclip } from "react-icons/bi";
+import { PaperclipIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
@@ -257,7 +257,7 @@ export const VuiComposer = ({
               aria-label="Attach files"
               icon={
                 <VuiIcon>
-                  <BiPaperclip />
+                  <PaperclipIcon />
                 </VuiIcon>
               }
               onClick={() => fileInputRef.current?.click()}

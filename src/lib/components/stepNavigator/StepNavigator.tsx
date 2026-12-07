@@ -1,6 +1,6 @@
 import { useState } from "react";
 import classNames from "classnames";
-import { BiChevronDown, BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { VuiButtonSecondary } from "../button/ButtonSecondary";
 import { VuiIcon } from "../icon/Icon";
 import { VuiPopover } from "../popover/Popover";
@@ -94,7 +94,7 @@ export const VuiStepNavigator = ({
         size={size}
         icon={
           <VuiIcon>
-            <BiChevronLeft />
+            <ChevronLeftIcon />
           </VuiIcon>
         }
         onClick={goPrevious}
@@ -134,7 +134,7 @@ export const VuiStepNavigator = ({
                   })}
                 >
                   <VuiIcon size={size === "l" ? "m" : "s"} color="subdued">
-                    <BiChevronDown />
+                    <ChevronDownIcon />
                   </VuiIcon>
                 </span>
               </span>
@@ -152,7 +152,7 @@ export const VuiStepNavigator = ({
         size={size}
         icon={
           <VuiIcon>
-            <BiChevronRight />
+            <ChevronRightIcon />
           </VuiIcon>
         }
         onClick={goNext}

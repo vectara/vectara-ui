@@ -1,4 +1,4 @@
-import { BiCog } from "react-icons/bi";
+import { SettingsIcon } from "lucide-react";
 import { VuiComplexConfigurationButton, VuiSpacer, VuiStatList } from "../../../lib";
 
 export const ComplexConfigurationButton = () => {
@@ -36,7 +36,7 @@ export const ComplexConfigurationButton = () => {
       <VuiComplexConfigurationButton
         title="Custom icon"
         description="Override the default pencil with any icon."
-        icon={<BiCog />}
+        icon={<SettingsIcon />}
         onClick={() => console.log("clicked")}
       />
 

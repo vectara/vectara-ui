@@ -3,7 +3,7 @@ import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { VuiText } from "../typography/Text";
 import { VuiIcon } from "../icon/Icon";
-import { BiImage, BiError } from "react-icons/bi";
+import { ImageIcon, TriangleAlertIcon } from "lucide-react";
 import { VuiTextColor } from "../typography/TextColor";
 
 type Props = {
@@ -36,7 +36,7 @@ export const VuiImage = ({
       <div className="vuiImage__placeholder">
         <div className="vuiImage__iconWrapper">
           <VuiIcon color="subdued" size="xxxl">
-            <BiImage />
+            <ImageIcon />
           </VuiIcon>
         </div>
       </div>
@@ -50,7 +50,7 @@ export const VuiImage = ({
           <VuiFlexItem grow={false}>
             <div className="vuiImage__iconWrapper">
               <VuiIcon size="m" color="danger">
-                <BiError />
+                <TriangleAlertIcon />
               </VuiIcon>
             </div>
           </VuiFlexItem>

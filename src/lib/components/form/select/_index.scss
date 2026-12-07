@@ -6,7 +6,7 @@
   select {
     background-color: var(--vui-color-empty-shade);
     appearance: none;
-    border-radius: $sizeXxs;
+    border-radius: $radiusControl;
     border: 1px solid var(--vui-color-medium-shade);
     color: var(--vui-color-full-shade);
     width: 100%;
@@ -23,7 +23,8 @@
 
 .vuiSelect--s {
   select {
-    padding: $sizeXxs * 1.5 $sizeS;
+    height: 28px;
+    padding: 0 $sizeS;
     font-size: $fontSizeSmall;
     padding-right: 36px;
   }
@@ -35,7 +36,8 @@
 
 .vuiSelect--m {
   select {
-    padding: $sizeXs $sizeM;
+    height: 32px;
+    padding: 0 $sizeM;
     font-size: $fontSizeStandard;
     padding-right: 40px;
   }

@@ -1,10 +1,10 @@
-import { BiBook, BiData  } from "react-icons/bi";
+import { BookIcon, DatabaseIcon } from "lucide-react";
 import { VuiFlexContainer, VuiFlexItem, VuiIcon, VuiText, VuiTextColor, VuiTopicButton } from "../../../lib";
 
 const templates = [
-  { title: "Customer support", },
-  { title: "Ingest agent", icon: <BiData /> },
-  { title: "Tech knowledge", icon: <BiBook /> }
+  { title: "Customer support" },
+  { title: "Ingest agent", icon: <DatabaseIcon /> },
+  { title: "Tech knowledge", icon: <BookIcon /> }
 ];
 
 export const CompactGrid = () => {

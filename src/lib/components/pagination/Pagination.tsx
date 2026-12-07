@@ -1,4 +1,4 @@
-import { BiLeftArrowAlt, BiRightArrowAlt } from "react-icons/bi";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { VuiButtonTertiary } from "../button/ButtonTertiary";
@@ -28,7 +28,7 @@ export const VuiPagination = ({ currentPage, numPages, onSelectPage, isDisabled 
         <VuiButtonTertiary
           icon={
             <VuiIcon>
-              <BiLeftArrowAlt />
+              <ArrowLeftIcon />
             </VuiIcon>
           }
           color="neutral"
@@ -66,7 +66,7 @@ export const VuiPagination = ({ currentPage, numPages, onSelectPage, isDisabled 
         <VuiButtonTertiary
           icon={
             <VuiIcon>
-              <BiRightArrowAlt />
+              <ArrowRightIcon />
             </VuiIcon>
           }
           iconSide="right"

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import classNames from "classnames";
-import { BiChevronDown, BiChevronRight } from "react-icons/bi";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import { TextInputProps, VuiCheckbox, VuiTextInput } from "../form";
 import { VuiSpacer } from "../spacer/Spacer";
 import { Props as TableRowActionsProps, VuiTableRowActions } from "./TableRowActions";
@@ -286,7 +286,7 @@ export const VuiTable = <T extends Row>({
                   {hasExpandableRows && (
                     <VuiFlexItem grow={false} className="vuiTableRowExpandToggle">
                       <VuiIconButton
-                        icon={<VuiIcon>{isExpanded ? <BiChevronDown /> : <BiChevronRight />}</VuiIcon>}
+                        icon={<VuiIcon>{isExpanded ? <ChevronDownIcon /> : <ChevronRightIcon />}</VuiIcon>}
                         size="s"
                         color="neutral"
                         aria-label={isExpanded ? "Collapse row" : "Expand row"}

@@ -5,7 +5,7 @@ import { TabRoute } from "./types";
 import { VuiTabs } from "./Tabs";
 import { useVuiContext } from "../context/Context";
 import { VuiIcon } from "../icon/Icon";
-import { BiDotsVertical } from "react-icons/bi";
+import { EllipsisVerticalIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 
 export type TabNavigatorRoute = Omit<TabRoute, "render"> & {
@@ -48,7 +48,7 @@ export const VuiTabsNavigator = ({ routes, popover, ...rest }: Props) => {
         <TabsNavigatorButton {...rest}>
           <div className="vuiTabsNavigatorButton__inner">
             <VuiIcon size="xs">
-              <BiDotsVertical />
+              <EllipsisVerticalIcon />
             </VuiIcon>
 
             <div>{activeRoute?.title ?? "No selection"}</div>

@@ -1,7 +1,7 @@
 import React, { cloneElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import classNames from "classnames";
-import { BiX } from "react-icons/bi";
+import { XIcon } from "lucide-react";
 import { NativeResizeObserver } from "../../utils/nativeResizeObserver";
 import { useMediaQuery } from "../../utils/useMediaQuery";
 import { VuiIconButton } from "../button/IconButton";
@@ -345,7 +345,7 @@ export const VuiPopover = ({
                     color="neutral"
                     icon={
                       <VuiIcon size="m" color="neutral">
-                        <BiX />
+                        <XIcon />
                       </VuiIcon>
                     }
                   />

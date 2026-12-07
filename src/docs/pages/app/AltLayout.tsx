@@ -1,17 +1,17 @@
 import { VuiAppLayout, VuiHorizontalRule, VuiLink, VuiSpacer, VuiText, VuiTextColor } from "../../../lib";
-import { BiCreditCard, BiGroup, BiHome, BiKey, BiLayer, BiRightArrowAlt } from "react-icons/bi";
+import { ArrowRightIcon, CreditCardIcon, HomeIcon, KeyIcon, LayersIcon, UsersIcon } from "lucide-react";
 
 export const AltLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <VuiAppLayout
       navItems={[
         {
-          iconBefore: <BiHome />,
+          iconBefore: <HomeIcon />,
           name: "Overview",
           path: "/"
         },
         {
-          iconBefore: <BiLayer />,
+          iconBefore: <LayersIcon />,
           name: "Corpora",
           path: "/app",
           pages: [
@@ -23,12 +23,12 @@ export const AltLayout = ({ children }: { children: React.ReactNode }) => {
             { name: "Corpus 5", path: "/" },
             { name: "Corpus 6", path: "/" },
             { name: "Corpus 7", path: "/" },
-            { name: "View all", path: "/", iconBefore: <BiRightArrowAlt /> }
+            { name: "View all", path: "/", iconBefore: <ArrowRightIcon /> }
           ]
         },
-        { iconBefore: <BiKey />, name: "API keys", path: "/" },
-        { iconBefore: <BiGroup />, name: "Authentication", path: "/" },
-        { iconBefore: <BiCreditCard />, name: "Team", path: "/" }
+        { iconBefore: <KeyIcon />, name: "API keys", path: "/" },
+        { iconBefore: <UsersIcon />, name: "Authentication", path: "/" },
+        { iconBefore: <CreditCardIcon />, name: "Team", path: "/" }
       ]}
       navContent={
         <>

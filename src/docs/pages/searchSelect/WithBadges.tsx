@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { VuiSearchSelect, VuiBadge, VuiButtonSecondary, VuiIcon, VuiItemsInput } from "../../../lib";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 import "./index.scss";
 
 const options = [
@@ -55,7 +55,7 @@ export const WithBadges = () => {
         color="neutral"
         icon={
           <VuiIcon>
-            <BiCaretDown />
+            <ChevronDownIcon />
           </VuiIcon>
         }
         iconSide="right"

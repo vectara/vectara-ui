@@ -10,6 +10,17 @@
   display: inline-block;
 }
 
+// Lucide icons use a 1.5 stroke on their 24px grid, so the stroke scales with the icon's size.
+svg.lucide {
+  stroke-width: 1.5;
+}
+
+// Like react-icons, an icon outside VuiIcon sizes to the surrounding text.
+svg.lucide:not(.vuiIcon__inner) {
+  width: 1em;
+  height: 1em;
+}
+
 $color: (
   accent: (
     "icon": var(--vui-color-accent-shade),

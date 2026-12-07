@@ -1,4 +1,4 @@
-import { BiData } from "react-icons/bi";
+import { DatabaseIcon } from "lucide-react";
 import { VuiIcon, VuiText, VuiTextColor, VuiTopicButton, VuiSpacer } from "../../../lib";
 
 export const CompactRow = () => {
@@ -31,7 +31,7 @@ export const CompactRow = () => {
         buttonStyle="compactRow"
         icon={
           <VuiIcon size="s" color="primary">
-            <BiData />
+            <DatabaseIcon />
           </VuiIcon>
         }
         badges={[

@@ -1,4 +1,4 @@
-import { BiError } from "react-icons/bi";
+import { TriangleAlertIcon } from "lucide-react";
 import { MenuItem, VuiFlexContainer, VuiFlexItem, VuiIcon, VuiMenu, VuiMenuItem } from "../../../lib";
 
 const items: MenuItem[] = [
@@ -28,7 +28,7 @@ const items: MenuItem[] = [
       <VuiFlexContainer alignItems="center" spacing="xs">
         <VuiFlexItem grow={false}>
           <VuiIcon size="s" color="danger">
-            <BiError />
+            <TriangleAlertIcon />
           </VuiIcon>
         </VuiFlexItem>
 

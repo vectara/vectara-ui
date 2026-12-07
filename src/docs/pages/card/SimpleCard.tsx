@@ -13,7 +13,7 @@ import {
   VuiTextColor,
   VuiTitle
 } from "../../../lib";
-import { BiData, BiPencil, BiRightArrowAlt } from "react-icons/bi";
+import { ArrowRightIcon, DatabaseIcon, PencilIcon } from "lucide-react";
 
 const paddingOptions = [
   { text: "Small", value: "s" },
@@ -64,7 +64,7 @@ export const SimpleCard = () => {
             </VuiTitle>
 
             <VuiIcon size="s" color="primary">
-              <BiPencil />
+              <PencilIcon />
             </VuiIcon>
           </VuiFlexContainer>
 
@@ -84,7 +84,7 @@ export const SimpleCard = () => {
             </VuiTitle>
 
             <VuiIcon size="s" color="primary">
-              <BiPencil />
+              <PencilIcon />
             </VuiIcon>
           </VuiFlexContainer>
 
@@ -104,7 +104,7 @@ export const SimpleCard = () => {
             </VuiTitle>
 
             <VuiIcon size="s" color="primary">
-              <BiPencil />
+              <PencilIcon />
             </VuiIcon>
           </VuiFlexContainer>
 
@@ -171,7 +171,7 @@ export const SimpleCard = () => {
           <VuiFlexContainer alignItems="start" justifyContent="spaceBetween">
             <VuiPatch color="emerald" size="s">
               <VuiIcon>
-                <BiData />
+                <DatabaseIcon />
               </VuiIcon>
             </VuiPatch>
 
@@ -219,7 +219,7 @@ export const SimpleCard = () => {
             </VuiText>
 
             <VuiIcon color="primary" size="s">
-              <BiRightArrowAlt />
+              <ArrowRightIcon />
             </VuiIcon>
           </VuiFlexContainer>
         </VuiSimpleCard>

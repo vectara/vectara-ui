@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiChevronDown, BiChevronUp } from "react-icons/bi";
+import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { VuiIcon } from "../../icon/Icon";
 import { VuiIconButton } from "../../button/IconButton";
 import { VuiAppSideNavLink } from "./AppSideNavLink";
@@ -75,7 +75,7 @@ const AppSideNavTreeSection = ({ name, path, children, iconBefore, iconAfter, is
         className="vuiAppSideNavTreeToggleButton"
         onClick={() => setIsOpen(!isOpen)}
         color="neutral"
-        icon={<VuiIcon>{isOpen ? <BiChevronUp /> : <BiChevronDown />}</VuiIcon>}
+        icon={<VuiIcon>{isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}</VuiIcon>}
       />
 
       {isOpen && <div className="vuiAppSideNavTreeChildren">{children}</div>}

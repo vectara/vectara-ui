@@ -1,4 +1,4 @@
-import { BiLinkExternal } from "react-icons/bi";
+import { ExternalLinkIcon } from "lucide-react";
 import {
   VuiTitle,
   VuiAppContent,
@@ -77,7 +77,7 @@ export const Home = () => {
                         <VuiLink href="https://github.com/vectara/vectara-ui" target="_blank">
                           GitHub repo{" "}
                           <VuiIcon inline size="s">
-                            <BiLinkExternal />
+                            <ExternalLinkIcon />
                           </VuiIcon>
                         </VuiLink>
                         .

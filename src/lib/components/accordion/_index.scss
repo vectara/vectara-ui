@@ -1,26 +1,25 @@
+// Accordions read as hairline-separated rows rather than framed boxes.
 .vuiAccordionHeader {
   font-size: $fontSizeSmall;
-  font-weight: $fontWeightBold;
-  padding: $sizeXs $sizeS;
+  font-weight: $fontWeightStrong;
+  padding: $sizeXs $sizeXxs;
   // Work inside panels or other containers with different background colors.
   background-color: transparent;
-  border: 1px solid var(--vui-color-border-light);
+  border: none;
+  border-bottom: 1px solid var(--vui-color-border-light);
   width: 100%;
-  border-radius: $sizeXxs;
+  border-radius: 0;
+  transition: color $transitionSpeed;
 
   &:hover {
     color: var(--vui-color-primary-shade);
-    background-color: var(--vui-color-primary-background);
-    border-color: rgba(var(--vui-color-primary-shade-rgb), 0.5);
-    text-decoration: underline;
   }
 }
 
 .vuiAccordionHeader--isOpen {
   color: var(--vui-color-text);
-  font-weight: $fontWeightBold;
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
+  font-weight: $fontWeightStrong;
+  border-bottom-color: transparent;
 }
 
 .vuiAccordionHeader__title {
@@ -28,11 +27,8 @@
 }
 
 .vuiAccordionBody {
-  border: 1px solid var(--vui-color-border-light);
-  border-top: none;
-  padding: $sizeM $sizeL;
-  border-bottom-right-radius: $sizeXxs;
-  border-bottom-left-radius: $sizeXxs;
+  border-bottom: 1px solid var(--vui-color-border-light);
+  padding: $sizeXs $sizeXxs $sizeM $sizeL;
 }
 
 .vuiAccordionHeader--paddingNone {
@@ -52,13 +48,16 @@
 }
 
 .vuiAccordionHeader__wrapper {
-  border: 1px solid var(--vui-color-border-light);
-  border-radius: $sizeXxs;
+  border-bottom: 1px solid var(--vui-color-border-light);
+
+  // The wrapper draws the row's line when there's appended content.
+  .vuiAccordionHeader {
+    border-bottom: none;
+  }
 }
 
 .vuiAccordionHeader__wrapper--isOpen {
-  border-bottom-right-radius: 0;
-  border-bottom-left-radius: 0;
+  border-bottom-color: transparent;
 }
 
 .vuiAccordionHeader__wrapper--noFrame {

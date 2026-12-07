@@ -1,4 +1,4 @@
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import { ICON_SIZE, VuiFlexContainer, VuiFlexItem, VuiIcon, VuiText } from "../../../lib";
 
 export const Sizes = () => {
@@ -11,7 +11,7 @@ export const Sizes = () => {
           </VuiText>
 
           <VuiIcon size={size}>
-            <BiStar />
+            <StarIcon />
           </VuiIcon>
         </VuiFlexItem>
       ))}

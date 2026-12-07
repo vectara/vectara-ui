@@ -1,4 +1,4 @@
-import { BiEditAlt } from "react-icons/bi";
+import { PencilLineIcon } from "lucide-react";
 import { VuiFlexContainer, VuiFlexItem, VuiIcon, VuiText, VuiTopicButton } from "../../../lib";
 
 export const Color = () => {
@@ -11,7 +11,7 @@ export const Color = () => {
             title={`${color} topic button`}
             icon={
               <VuiIcon color={color}>
-                <BiEditAlt />
+                <PencilLineIcon />
               </VuiIcon>
             }
             fullWidth
