@@ -1,7 +1,7 @@
 .vuiCard {
   display: flex;
   flex-direction: column;
-  border-radius: $sizeXs;
+  border-radius: $radiusCard;
   width: 100%;
   overflow: hidden;
 }
@@ -170,7 +170,7 @@
 }
 
 .vuiSimpleCard {
-  border-radius: $sizeXs;
+  border-radius: $radiusCard;
   width: 100%;
   text-align: left;
   text-decoration: none;

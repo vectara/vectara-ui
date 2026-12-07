@@ -19,7 +19,7 @@
 
 .vuiBaseButton {
   white-space: nowrap;
-  border-radius: $sizeXxs;
+  border-radius: $radiusControl;
   display: inline-flex;
   align-items: center;
   font-weight: 500;
@@ -92,13 +92,13 @@
 .vuiBaseButton--m {
   font-size: $fontSizeStandard;
   padding: $sizeXs $sizeM;
-  height: 34px;
+  height: 32px;
 }
 
 .vuiBaseButton--l {
   font-size: $fontSizeMedium;
   padding: $sizeS $sizeL;
-  height: 47px;
+  height: 40px;
 }
 
 .vuiBaseButtonLabel--truncate {
