@@ -23,7 +23,8 @@
 
 .vuiSelect--s {
   select {
-    padding: $sizeXxs * 1.5 $sizeS;
+    height: 28px;
+    padding: 0 $sizeS;
     font-size: $fontSizeSmall;
     padding-right: 36px;
   }
