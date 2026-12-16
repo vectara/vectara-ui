@@ -2,9 +2,9 @@
   display: inline-block;
   text-decoration: none;
   background-color: var(--vui-color-empty-shade);
-  border-radius: $sizeXs;
-  box-shadow: $shadowLargeStart;
-  transition: box-shadow $transitionSpeed, border-color $transitionSpeed;
+  border: 1px solid var(--vui-color-border-light);
+  border-radius: $radiusPill;
+  transition: background-color $transitionSpeed, border-color $transitionSpeed;
   overflow: hidden;
   padding: $sizeM $sizeL;
   text-align: left;
@@ -25,19 +25,23 @@
 }
 
 .vuiTopicButton--primary:hover {
-  box-shadow: $shadowLargeEnd, var(--vui-color-primary-shade) 0 0 1px 1px;
+  border-color: var(--vui-color-primary-shade);
+  background-color: var(--vui-color-primary-background);
 }
 
 .vuiTopicButton--accent:hover {
-  box-shadow: $shadowLargeEnd, var(--vui-color-accent-shade) 0 0 1px 1px;
+  border-color: var(--vui-color-accent-shade);
+  background-color: var(--vui-color-accent-background);
 }
 
 .vuiTopicButton--compactRow {
   padding: $sizeS $sizeM;
 }
 
+// Multi-line grid tiles keep card corners; a pill only suits a single row.
 .vuiTopicButton--compactGrid {
   padding: $sizeM;
+  border-radius: $radiusCard;
 }
 
 // A subtle vertical rule separating the title from the description in the compact row.

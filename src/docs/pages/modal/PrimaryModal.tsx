@@ -9,7 +9,7 @@ import {
   VuiSpacer,
   VuiText
 } from "../../../lib";
-import { BiInfoCircle } from "react-icons/bi";
+import { InfoIcon } from "lucide-react";
 
 const options = [
   { value: "a", label: "Caffeine-free" },
@@ -57,7 +57,7 @@ export const PrimaryModal = () => {
         color="primary"
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        icon={<BiInfoCircle />}
+        icon={<InfoIcon />}
         title="FYI"
         size={size}
         footer={

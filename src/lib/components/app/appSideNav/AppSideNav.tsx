@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import classNames from "classnames";
-import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { VuiIconButton } from "../../button/IconButton";
 import { VuiIcon } from "../../icon/Icon";
 import { buildSections } from "./AppSideNavSections";
@@ -66,7 +66,7 @@ export const VuiAppSideNav = ({ size = "m", items = [], content, canCollapseSelf
               color="neutral"
               icon={
                 <VuiIcon>
-                  <BiChevronRight />
+                  <ChevronRightIcon />
                 </VuiIcon>
               }
             />
@@ -84,7 +84,7 @@ export const VuiAppSideNav = ({ size = "m", items = [], content, canCollapseSelf
                 <VuiFlexContainer alignItems="center" spacing="xxs">
                   <VuiFlexItem shrink={false} grow={false}>
                     <VuiIcon>
-                      <BiChevronLeft />
+                      <ChevronLeftIcon />
                     </VuiIcon>
                   </VuiFlexItem>
 

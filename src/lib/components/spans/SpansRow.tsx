@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { BiChevronDown, BiChevronRight } from "react-icons/bi";
+import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import { VuiIcon } from "../icon/Icon";
 import { VuiIconButton } from "../button/IconButton";
 import { Column, Row } from "../table/types";
@@ -80,7 +80,7 @@ export const VuiSpansRow = <T extends Row>({
                 <div className="vuiSpansCell__chevron">
                   {hasChildren ? (
                     <VuiIconButton
-                      icon={<VuiIcon>{isExpanded ? <BiChevronDown /> : <BiChevronRight />}</VuiIcon>}
+                      icon={<VuiIcon>{isExpanded ? <ChevronDownIcon /> : <ChevronRightIcon />}</VuiIcon>}
                       size="xs"
                       color="neutral"
                       aria-label={isExpanded ? "Collapse span" : "Expand span"}

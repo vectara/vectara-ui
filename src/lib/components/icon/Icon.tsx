@@ -38,9 +38,12 @@ export const VuiIcon = ({
     "vuiIcon--inline": inline
   });
 
-  const icon = cloneElement(children as React.ReactElement, {
-    size: sizeToValueMap[size]
-  });
+  // Lucide icons don't read react-icons' context, so they take the class name directly.
+  const child = children as React.ReactElement<{ className?: string }>;
+  const icon = cloneElement(child, {
+    size: sizeToValueMap[size],
+    className: classNames(child.props.className, innerClasses)
+  } as object);
 
   return (
     <IconContext.Provider value={{ className: innerClasses }}>

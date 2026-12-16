@@ -1,4 +1,4 @@
-import { BiEdit } from "react-icons/bi";
+import { SquarePenIcon } from "lucide-react";
 import { VuiButtonPrimary, VuiIcon, VuiSpacer, VuiToggle, VuiTooltip } from "../../../lib";
 import { useState } from "react";
 
@@ -15,7 +15,7 @@ export const Tooltip = () => {
         <VuiButtonPrimary
           icon={
             <VuiIcon>
-              <BiEdit />
+              <SquarePenIcon />
             </VuiIcon>
           }
           color="neutral"

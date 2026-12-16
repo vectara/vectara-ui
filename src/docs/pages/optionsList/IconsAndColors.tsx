@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { OptionListItem, VuiIcon, VuiOptionsList } from "../../../lib";
-import { BiCopy, BiEdit, BiTrash } from "react-icons/bi";
+import { CopyIcon, SquarePenIcon, Trash2Icon } from "lucide-react";
 
 const options: OptionListItem<string>[] = [
   {
@@ -8,7 +8,7 @@ const options: OptionListItem<string>[] = [
     label: "Edit",
     icon: (
       <VuiIcon>
-        <BiEdit />
+        <SquarePenIcon />
       </VuiIcon>
     )
   },
@@ -17,7 +17,7 @@ const options: OptionListItem<string>[] = [
     label: "Copy",
     icon: (
       <VuiIcon>
-        <BiCopy />
+        <CopyIcon />
       </VuiIcon>
     )
   },
@@ -27,7 +27,7 @@ const options: OptionListItem<string>[] = [
     color: "danger",
     icon: (
       <VuiIcon>
-        <BiTrash />
+        <Trash2Icon />
       </VuiIcon>
     )
   }

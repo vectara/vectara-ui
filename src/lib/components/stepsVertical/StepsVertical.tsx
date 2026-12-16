@@ -1,4 +1,4 @@
-import { BiCheckCircle, BiError } from "react-icons/bi";
+import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { VuiIcon } from "../icon/Icon";
 import { VuiMenuList } from "../menuList/VuiMenuList";
 import { VuiMenuListButton } from "../menuList/VuiMenuListButton";
@@ -38,12 +38,12 @@ export const VuiStepsVertical = ({ steps, className, "data-testid": dataTestId, 
             append={
               hasErrors ? (
                 <VuiIcon size="s" color="danger" data-testid={`${stepTestId}-error`}>
-                  <BiError />
+                  <TriangleAlertIcon />
                 </VuiIcon>
               ) : (
                 isComplete && (
                   <VuiIcon size="s" color="success" data-testid={`${stepTestId}-complete`}>
-                    <BiCheckCircle />
+                    <CircleCheckIcon />
                   </VuiIcon>
                 )
               )

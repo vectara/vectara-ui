@@ -194,6 +194,10 @@ export const VuiCodeEditor = ({
           options={{
             readOnly: isReadOnly,
             fontSize: 12,
+            // Monaco takes its font as an option rather than from CSS, so read the theme's monospace font.
+            fontFamily:
+              getComputedStyle(document.documentElement).getPropertyValue("--vui-font-family-monospace").trim() ||
+              undefined,
             automaticLayout: true,
             renderLineHighlight: "none",
             lineNumbers: "off",

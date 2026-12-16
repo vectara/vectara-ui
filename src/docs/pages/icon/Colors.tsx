@@ -1,4 +1,4 @@
-import { BiCheck, BiError, BiInfoCircle, BiSolidHand, BiSolidMagicWand, BiStar } from "react-icons/bi";
+import { CheckIcon, HandIcon, InfoIcon, StarIcon, TriangleAlertIcon, WandSparklesIcon } from "lucide-react";
 import { ICON_COLOR, VuiFlexContainer, VuiFlexItem, VuiIcon, VuiText } from "../../../lib";
 import { Subsection } from "../../components/Subsection";
 
@@ -14,7 +14,7 @@ export const Colors = () => {
               </VuiText>
 
               <VuiIcon color={color} size="m">
-                <BiStar />
+                <StarIcon />
               </VuiIcon>
             </VuiFlexItem>
           ))}
@@ -31,7 +31,7 @@ export const Colors = () => {
 
               <div>
                 <VuiIcon color={color} size="m" type="enclosed">
-                  <BiStar />
+                  <StarIcon />
                 </VuiIcon>
               </div>
             </VuiFlexItem>
@@ -49,7 +49,7 @@ export const Colors = () => {
 
               <div>
                 <VuiIcon color={color} size="s" type="token">
-                  <BiStar />
+                  <StarIcon />
                 </VuiIcon>
               </div>
             </VuiFlexItem>
@@ -61,31 +61,31 @@ export const Colors = () => {
         <VuiFlexContainer>
           <VuiFlexItem grow={false}>
             <VuiIcon color="danger" size="s" type="token">
-              <BiSolidHand />
+              <HandIcon />
             </VuiIcon>
           </VuiFlexItem>
 
           <VuiFlexItem grow={false}>
             <VuiIcon color="warning" size="s" type="token">
-              <BiError />
+              <TriangleAlertIcon />
             </VuiIcon>
           </VuiFlexItem>
 
           <VuiFlexItem grow={false}>
             <VuiIcon color="success" size="s" type="token">
-              <BiCheck />
+              <CheckIcon />
             </VuiIcon>
           </VuiFlexItem>
 
           <VuiFlexItem grow={false}>
             <VuiIcon color="primary" size="s" type="token">
-              <BiInfoCircle />
+              <InfoIcon />
             </VuiIcon>
           </VuiFlexItem>
 
           <VuiFlexItem grow={false}>
             <VuiIcon color="accent" size="s" type="token">
-              <BiSolidMagicWand />
+              <WandSparklesIcon />
             </VuiIcon>
           </VuiFlexItem>
         </VuiFlexContainer>

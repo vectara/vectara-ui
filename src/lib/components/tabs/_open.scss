@@ -29,22 +29,22 @@
     overflow: hidden;
     box-shadow: transparent 0px 1px 0px, transparent 0px -1px 0px inset;
 
+    .vuiTab__inner {
+      color: var(--vui-color-subdued-shade);
+    }
+
     &:hover {
       .vuiTab__inner {
-        color: var(--vui-color-primary-shade);
-        background-color: var(--vui-color-primary-background);
-
-        .vuiIcon__inner {
-          color: var(--vui-color-primary-shade) !important;
-        }
+        color: var(--vui-color-text);
       }
     }
 
     &.vuiTab-isActive {
-      box-shadow: var(--vui-color-border-medium) 0px 1px 0px;
+      box-shadow: inset 0 -2px 0 var(--vui-color-primary-shade);
 
       .vuiTab__inner {
-        background-color: var(--vui-color-light-shade);
+        color: var(--vui-color-text);
+        background-color: transparent;
       }
     }
   }

@@ -10,15 +10,15 @@ import {
   VuiTextColor,
   VuiToggle
 } from "../../../lib";
-import { BiCog, BiError, BiNetworkChart, BiSearch, BiSitemap, BiSpreadsheet } from "react-icons/bi";
+import { NetworkIcon, SearchIcon, SettingsIcon, SheetIcon, TriangleAlertIcon } from "lucide-react";
 import { FakeSpan, LAZY_CHILDREN, ROOT_SPANS } from "./createFakeSpans";
 
 const KIND_ICON = {
-  workflow: BiSitemap,
-  tool: BiCog,
-  llm: BiNetworkChart,
-  search: BiSearch,
-  embedding: BiSpreadsheet
+  workflow: NetworkIcon,
+  tool: SettingsIcon,
+  llm: NetworkIcon,
+  search: SearchIcon,
+  embedding: SheetIcon
 } as const;
 
 const STATUS_COLOR = {
@@ -112,7 +112,7 @@ export const Spans = () => {
     <>
       <VuiFlexItem grow={false}>
         <VuiIcon color="danger">
-          <BiError />
+          <TriangleAlertIcon />
         </VuiIcon>
       </VuiFlexItem>
       <VuiFlexItem grow={false}>

@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import { toast as sonnerToast } from "sonner";
-import { BiCheck, BiError, BiInfoCircle, BiSolidHand, BiX } from "react-icons/bi";
+import { CheckIcon, HandIcon, InfoIcon, TriangleAlertIcon, XIcon } from "lucide-react";
 import { VuiText } from "../typography/Text";
 import { VuiTextColor } from "../typography/TextColor";
 import { VuiFlexContainer } from "../flex/FlexContainer";
@@ -50,7 +50,7 @@ export const VuiNotification = ({ color, message, onDismiss, children, hasCopyBu
     case "primary":
       icon = (
         <VuiIcon color="primary">
-          <BiInfoCircle />
+          <InfoIcon />
         </VuiIcon>
       );
       break;
@@ -58,7 +58,7 @@ export const VuiNotification = ({ color, message, onDismiss, children, hasCopyBu
     case "success":
       icon = (
         <VuiIcon color="success">
-          <BiCheck />
+          <CheckIcon />
         </VuiIcon>
       );
       break;
@@ -66,7 +66,7 @@ export const VuiNotification = ({ color, message, onDismiss, children, hasCopyBu
     case "warning":
       icon = (
         <VuiIcon color="warning">
-          <BiError />
+          <TriangleAlertIcon />
         </VuiIcon>
       );
       break;
@@ -74,7 +74,7 @@ export const VuiNotification = ({ color, message, onDismiss, children, hasCopyBu
     case "danger":
       icon = (
         <VuiIcon color="danger">
-          <BiSolidHand />
+          <HandIcon />
         </VuiIcon>
       );
       break;
@@ -137,7 +137,7 @@ export const VuiNotification = ({ color, message, onDismiss, children, hasCopyBu
             color="neutral"
             icon={
               <VuiIcon>
-                <BiX />
+                <XIcon />
               </VuiIcon>
             }
             onClick={() => onDismiss()}

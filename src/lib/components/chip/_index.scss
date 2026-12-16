@@ -4,12 +4,10 @@
   gap: $sizeXs;
   border: 1px solid var(--vui-color-border-light);
   background-color: var(--vui-color-light-shade);
-  border-radius: $sizeM;
+  border-radius: $radiusTag;
   transition: all $transitionSpeed;
-  box-shadow: $shadowSmallStart;
 
   &:hover {
-    box-shadow: $shadowSmallEnd;
     border-color: var(--vui-color-medium-shade);
   }
 }
@@ -22,7 +20,7 @@
 .vuiChip__append {
   color: var(--vui-color-subdued-shade);
   font-size: $fontSizeSmall;
-  border-radius: $sizeS;
+  border-radius: $radiusTag;
 }
 
 .vuiChip--s {

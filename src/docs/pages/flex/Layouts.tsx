@@ -1,4 +1,4 @@
-import { BiError, BiTestTube } from "react-icons/bi";
+import { TestTubeIcon, TriangleAlertIcon } from "lucide-react";
 import {
   VuiButtonSecondary,
   VuiButtonTertiary,
@@ -58,7 +58,7 @@ export const Layouts = () => (
       <VuiFlexContainer alignItems="center" spacing="xs">
         <VuiFlexItem grow={false}>
           <VuiIcon color="danger">
-            <BiError />
+            <TriangleAlertIcon />
           </VuiIcon>
         </VuiFlexItem>
 
@@ -76,7 +76,7 @@ export const Layouts = () => (
       <VuiFlexContainer alignItems="start" spacing="xs" className="flexExampleFlag">
         <VuiFlexItem grow={false} shrink={0}>
           <VuiIcon color="accent">
-            <BiTestTube />
+            <TestTubeIcon />
           </VuiIcon>
         </VuiFlexItem>
 

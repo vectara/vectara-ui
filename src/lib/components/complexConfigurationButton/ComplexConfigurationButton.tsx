@@ -1,5 +1,5 @@
 import { ReactElement, ReactNode } from "react";
-import { BiPencil } from "react-icons/bi";
+import { PencilIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiIcon } from "../icon/Icon";
@@ -47,7 +47,7 @@ export const VuiComplexConfigurationButton = ({
           </p>
         </VuiText>
         <VuiIcon size="m" color="primary">
-          {icon ?? <BiPencil />}
+          {icon ?? <PencilIcon />}
         </VuiIcon>
       </VuiFlexContainer>
 

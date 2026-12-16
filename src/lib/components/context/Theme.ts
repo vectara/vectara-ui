@@ -115,10 +115,11 @@ export type Theme = {
   colorChart8?: string;
 };
 
-const fontFamily = `-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
+// Track C: Geist, falling back to the system stack until the font loads. "Geist Sans" is the Fontsource family name.
+const fontFamily = `"Geist", "Geist Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
   "Droid Sans", "Helvetica Neue", sans-serif`;
 
-const fontFamilyMonospace = '"Roboto Mono", monospace';
+const fontFamilyMonospace = '"Geist Mono", "Roboto Mono", monospace';
 
 export const toRgba = (hex: string, alpha: number) => {
   return new ColorTranslator(hex, { legacyCSS: true }).setA(alpha).RGBA;
@@ -131,9 +132,10 @@ export const toRgb = (hex: string) => {
 
 const colorAccent = "#5f30c3";
 const colorPrimary = "#045dda";
-const colorSuccess = "#249719";
-const colorWarning = "#a86f1b";
-const colorDanger = "#d22d2d";
+// Track C: darker status shades that pass WCAG AA on their tinted backgrounds.
+const colorSuccess = "#1f7d15";
+const colorWarning = "#8a5a12";
+const colorDanger = "#c02828";
 
 // Semantic colors
 const colorAccentShade = colorAccent;
@@ -157,18 +159,18 @@ const colorDangerBorder = toRgba(colorDanger, 0.5);
 const colorDangerBackground = "#fceaeb";
 
 // Special colors
-const colorSubduedShade = "#6d7686";
+const colorSubduedShade = "#646c7b";
 
 // Neutral colors
 const colorEmptyShade = "#ffffff";
 const colorLightShade = "#f1f4f6";
-const colorMediumShade = "#cbd1de";
+const colorMediumShade = "#d3d8e0";
 const colorDarkShade = "#3f4551";
 const colorDarkerShade = "#1c1d22";
 const colorFullShade = "#0b0c0e";
 
 // Border colors
-const colorBorderLightShade = "#e3e4f3";
+const colorBorderLightShade = "#e6e9ef";
 
 // Categorical colors
 // Each hue pairs a tinted background with a saturated foreground for text and icons.
@@ -334,8 +336,8 @@ export const LIGHT_THEME: Theme = {
   // Text color
   colorText: colorDarkerShade,
   colorTextRgb: toRgb(colorDarkerShade),
-  colorLabel: colorDarkerShade,
-  colorLabelRgb: toRgb(colorDarkerShade),
+  colorLabel: colorDarkShade,
+  colorLabelRgb: toRgb(colorDarkShade),
 
   // Border color
   colorBorderMedium: colorMediumShade,

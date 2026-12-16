@@ -11,7 +11,7 @@ import {
   VuiText,
   VuiTextColor
 } from "../../../lib";
-import { BiBulb, BiError } from "react-icons/bi";
+import { LightbulbIcon, TriangleAlertIcon } from "lucide-react";
 
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 
@@ -86,7 +86,7 @@ export const Composer = () => {
                 onClick={() => setSkillCount((count) => count + 1)}
                 icon={
                   <VuiIcon>
-                    <BiBulb />
+                    <LightbulbIcon />
                   </VuiIcon>
                 }
               />
@@ -105,7 +105,7 @@ export const Composer = () => {
               <VuiFlexContainer alignItems="center" spacing="xs">
                 <VuiFlexItem>
                   <VuiIcon size="s" color="danger">
-                    <BiError />
+                    <TriangleAlertIcon />
                   </VuiIcon>
                 </VuiFlexItem>
                 <VuiFlexItem>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiHelpCircle, BiRefresh } from "react-icons/bi";
+import { CircleHelpIcon, RefreshCwIcon } from "lucide-react";
 import {
   VuiButtonPrimary,
   VuiButtonSecondary,
@@ -45,7 +45,7 @@ export const Collapsing = () => {
               size="s"
               icon={
                 <VuiIcon>
-                  <BiHelpCircle />
+                  <CircleHelpIcon />
                 </VuiIcon>
               }
             >
@@ -59,7 +59,7 @@ export const Collapsing = () => {
               size="s"
               icon={
                 <VuiIcon>
-                  <BiRefresh />
+                  <RefreshCwIcon />
                 </VuiIcon>
               }
             >

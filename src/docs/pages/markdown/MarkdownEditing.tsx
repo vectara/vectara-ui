@@ -1,5 +1,5 @@
 import { KeyboardEvent, useId, useRef, useState } from "react";
-import { BiExpandAlt } from "react-icons/bi";
+import { Maximize2Icon } from "lucide-react";
 import {
   VuiFlexContainer,
   VuiFlexItem,
@@ -105,7 +105,7 @@ export const MarkdownEditing = () => {
                 onClick={() => setIsPreviewOpen(true)}
                 icon={
                   <VuiIcon>
-                    <BiExpandAlt />
+                    <Maximize2Icon />
                   </VuiIcon>
                 }
               />

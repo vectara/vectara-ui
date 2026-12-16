@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import classNames from "classnames";
-import { BiCheck, BiError, BiSolidHand } from "react-icons/bi";
+import { CheckIcon, HandIcon, TriangleAlertIcon } from "lucide-react";
 import { VuiIcon } from "../icon/Icon";
 import { VuiStep, StepProps } from "./Step";
 import { StepSize, StepStatus } from "./types";
@@ -23,11 +23,11 @@ const statusToColor: Record<StepStatus, (typeof ICON_COLOR)[number]> = {
 const getStatusIcon = (step: Steps[number]) =>
   step.icon ??
   (step.status === "complete" ? (
-    <BiCheck />
+    <CheckIcon />
   ) : step.status === "danger" ? (
-    <BiError />
+    <TriangleAlertIcon />
   ) : step.status === "warning" ? (
-    <BiSolidHand />
+    <HandIcon />
   ) : null);
 
 type Props = {

@@ -9,7 +9,7 @@ import {
   VuiSelect,
   VuiSpacer
 } from "../../../lib";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 
 const options = [
   { value: "apples", label: "Apples" },
@@ -56,7 +56,7 @@ export const Popover = () => {
             size="s"
             icon={
               <VuiIcon size="m">
-                <BiCaretDown />
+                <ChevronDownIcon />
               </VuiIcon>
             }
           >

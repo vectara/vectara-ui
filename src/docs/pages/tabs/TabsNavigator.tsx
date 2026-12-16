@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { VuiIcon, VuiTabsNavigator } from "../../../lib";
-import { BiFlag } from "react-icons/bi";
+import { FlagIcon } from "lucide-react";
 
 export const TabsNavigator = () => {
   const { hash } = useLocation();
@@ -14,7 +14,7 @@ export const TabsNavigator = () => {
       onClick: () => console.log("Home tab clicked"),
       append: (
         <VuiIcon color="warning" size="xs">
-          <BiFlag />
+          <FlagIcon />
         </VuiIcon>
       )
     },

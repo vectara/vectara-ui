@@ -48,6 +48,12 @@
   gap: $sizeS;
 }
 
+// Groups are separated by a thin divider.
+.vuiTabs--grouped:not(.vuiTabs--vertical) .vuiTabGroup + .vuiTabGroup {
+  border-left: 1px solid var(--vui-color-border-light);
+  padding-left: $sizeS;
+}
+
 .vuiTabs--vertical .vuiTabGroup {
   flex-direction: column;
   align-items: stretch;

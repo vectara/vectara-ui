@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useRef, useState } from "react";
 import classNames from "classnames";
 import { FocusOn } from "react-focus-on";
-import { BiX } from "react-icons/bi";
+import { XIcon } from "lucide-react";
 import { VuiFlexContainer } from "../flex/FlexContainer";
 import { VuiFlexItem } from "../flex/FlexItem";
 import { VuiIconButton } from "../button/IconButton";
@@ -138,7 +138,7 @@ export const VuiModal = ({
                           color="neutral"
                           icon={
                             <VuiIcon size="m" color="neutral">
-                              <BiX />
+                              <XIcon />
                             </VuiIcon>
                           }
                         />

@@ -1,17 +1,19 @@
 .vuiInput {
   appearance: none;
-  border-radius: $sizeXxs;
+  border-radius: $radiusControl;
   border: 1px solid var(--vui-color-medium-shade);
   background-color: var(--vui-color-empty-shade);
 }
 
 .vuiInput--s {
-  padding: $sizeXs * 0.75 $sizeS;
+  height: 28px;
+  padding: 0 $sizeS;
   font-size: $fontSizeSmall;
 }
 
 .vuiInput--m {
-  padding: $sizeXs $sizeM;
+  height: 32px;
+  padding: 0 $sizeM;
   font-size: $fontSizeStandard;
 }
 

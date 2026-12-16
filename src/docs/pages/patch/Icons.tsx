@@ -1,4 +1,4 @@
-import { BiHelpCircle } from "react-icons/bi";
+import { CircleHelpIcon } from "lucide-react";
 import { PATCH_COLOR, VuiIcon, VuiPatch, VuiFlexContainer } from "../../../lib";
 
 export const Icons = () => {
@@ -7,7 +7,7 @@ export const Icons = () => {
       {PATCH_COLOR.map((color) => (
         <VuiPatch color={color}>
           <VuiIcon size="m">
-            <BiHelpCircle />
+            <CircleHelpIcon />
           </VuiIcon>
         </VuiPatch>
       ))}

@@ -2,7 +2,7 @@
 
 .vuiIconButton {
   display: inline-block;
-  border-radius: $sizeXxs;
+  border-radius: $radiusControl;
   padding: $sizeXxs;
   line-height: 0; // Ensure icon sits in the center.
 }
@@ -73,5 +73,5 @@ $color: (
 
 .vuiIconButton--m {
   padding: $sizeXs;
-  height: 34px;
+  height: 32px;
 }

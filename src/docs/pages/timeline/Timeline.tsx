@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiAnalyse, BiListCheck, BiSolidFlask } from "react-icons/bi";
+import { FlaskConicalIcon, ListCheckIcon, ScanSearchIcon } from "lucide-react";
 import {
   VuiAccordion,
   VuiButtonSecondary,
@@ -90,7 +90,7 @@ export const Timeline = () => {
       <VuiTimelineItem
         icon={
           <VuiIcon color="subdued">
-            <BiListCheck />
+            <ListCheckIcon />
           </VuiIcon>
         }
       >
@@ -105,7 +105,7 @@ export const Timeline = () => {
       <VuiTimelineItem
         icon={
           <VuiIcon color="subdued">
-            <BiAnalyse />
+            <ScanSearchIcon />
           </VuiIcon>
         }
       >
@@ -131,7 +131,7 @@ export const Timeline = () => {
       <VuiTimelineItem
         icon={
           <VuiIcon color="subdued">
-            <BiSolidFlask />
+            <FlaskConicalIcon />
           </VuiIcon>
         }
       >

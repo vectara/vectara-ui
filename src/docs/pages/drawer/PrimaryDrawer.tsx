@@ -11,7 +11,7 @@ import {
   VuiText,
   VuiToggle
 } from "../../../lib";
-import { BiInfoCircle } from "react-icons/bi";
+import { InfoIcon } from "lucide-react";
 import { FormGroup } from "../searchSelect/FormGroup";
 
 export const PrimaryDrawer = () => {
@@ -33,7 +33,7 @@ export const PrimaryDrawer = () => {
         color="primary"
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
-        icon={<BiInfoCircle />}
+        icon={<InfoIcon />}
         title="FYI"
         footer={
           hasFooter && (

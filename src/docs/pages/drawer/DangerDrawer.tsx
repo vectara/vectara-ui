@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { VuiButtonPrimary, VuiButtonSecondary, VuiDrawer, VuiSpacer, VuiText } from "../../../lib";
-import { BiError } from "react-icons/bi";
+import { TriangleAlertIcon } from "lucide-react";
 
 export const DangerDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,7 +11,13 @@ export const DangerDrawer = () => {
         Open danger drawer
       </VuiButtonPrimary>
 
-      <VuiDrawer color="danger" isOpen={isOpen} onClose={() => setIsOpen(false)} icon={<BiError />} title="Error">
+      <VuiDrawer
+        color="danger"
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        icon={<TriangleAlertIcon />}
+        title="Error"
+      >
         <VuiText>
           <p>
             There was an error. In all likelihood you can try showing this error to a colleague, at which point it will

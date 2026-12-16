@@ -10,8 +10,9 @@ import {
   YAxis
 } from "recharts";
 import { PatchColor } from "../patch/VuiPatch";
+import { ChartEmptyState } from "./ChartEmptyState";
 import { getChartColor, getChartColorByIndex } from "./palette";
-import { chartAxisLineStyle, chartLegendProps, chartTickStyle, chartTooltipProps } from "./chartTheme";
+import { chartAxisLineStyle, chartLegendProps, chartTickStyle, chartTooltipProps, chartGridProps } from "./chartTheme";
 
 export type ComposedSeries = {
   // Key into each datum that holds this series' value.
@@ -75,15 +76,36 @@ export const VuiComposedChart = ({
   const axisByDataKey = new Map(series.map((s) => [s.dataKey, s.axis ?? "left"]));
   const hasValueFormatter = Boolean(formatLeftValue || formatRightValue);
 
+  if (data.length === 0) {
+    return (
+      <div className="vuiComposedChart" {...rest}>
+        <ChartEmptyState height={height} />
+      </div>
+    );
+  }
+
   return (
     <div className="vuiComposedChart" {...rest}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsComposedChart data={data} syncId={syncId} syncMethod={syncMethod}>
-          {showGrid && <CartesianGrid stroke="var(--vui-color-border-light)" vertical={false} />}
+          {showGrid && <CartesianGrid {...chartGridProps} vertical={false} />}
           <XAxis dataKey={categoryKey} tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} />
-          <YAxis yAxisId="left" tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} tickFormatter={formatLeftValue} />
+          <YAxis
+            yAxisId="left"
+            tick={chartTickStyle}
+            axisLine={chartAxisLineStyle}
+            tickLine={false}
+            tickFormatter={formatLeftValue}
+          />
           {hasRightAxis && (
-            <YAxis yAxisId="right" orientation="right" tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} tickFormatter={formatRightValue} />
+            <YAxis
+              yAxisId="right"
+              orientation="right"
+              tick={chartTickStyle}
+              axisLine={chartAxisLineStyle}
+              tickLine={false}
+              tickFormatter={formatRightValue}
+            />
           )}
           {showTooltip && (
             <Tooltip

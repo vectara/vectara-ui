@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import { VuiButtonTertiary, VuiFlexContainer, VuiFlexItem, VuiIcon, VuiTab, VuiTabs } from "../../../lib";
 
 export const Medium = () => {
@@ -11,7 +11,7 @@ export const Medium = () => {
         <VuiFlexContainer alignItems="center" spacing="xs">
           <VuiFlexItem grow={false}>
             <VuiIcon color="subdued" size="m">
-              <BiStar />
+              <StarIcon />
             </VuiIcon>
           </VuiFlexItem>
 

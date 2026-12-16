@@ -3,8 +3,8 @@
   background-color: var(--vui-color-empty-shade);
   border: 1px solid var(--vui-color-border-medium);
   z-index: $popoverZIndex;
-  box-shadow: $shadowLargeEnd;
-  border-radius: $sizeXxs;
+  box-shadow: $shadowOverlay;
+  border-radius: $radiusControl;
   overflow: hidden;
   opacity: 0;
   transform: translateY(-$sizeXs);

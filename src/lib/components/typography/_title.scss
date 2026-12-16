@@ -3,6 +3,15 @@
 .vuiTitle {
   color: var(--vui-color-text);
   margin-bottom: 0;
+  // Track C: slightly tighter tracking gives titles a characteristic, compact feel.
+  letter-spacing: -0.01em;
+}
+
+// Large titles tighten a little more, since wide spacing shows most at large sizes.
+.vuiTitle--l,
+.vuiTitle--xl,
+.vuiTitle--xxl {
+  letter-spacing: -0.02em;
 }
 
 $size: (

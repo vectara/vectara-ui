@@ -1,11 +1,11 @@
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import { VuiButtonPrimary, VuiIcon } from "../../../lib";
 import { Subsection } from "../../components/Subsection";
 
 export const Icons = () => {
   const icon = (
     <VuiIcon>
-      <BiStar />
+      <StarIcon />
     </VuiIcon>
   );
 

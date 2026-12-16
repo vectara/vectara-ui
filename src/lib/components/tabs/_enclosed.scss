@@ -35,7 +35,7 @@
     &.vuiTab-isActive {
       .vuiTab__inner {
         background-color: var(--vui-color-empty-shade);
-        box-shadow: $shadowSmallEnd;
+        box-shadow: inset 0 0 0 1px var(--vui-color-border-medium);
       }
     }
   }

@@ -1,4 +1,4 @@
-import { BiBookOpen, BiHelpCircle, BiSolidRocket, BiSolidWrench } from "react-icons/bi";
+import { BookOpenIcon, CircleHelpIcon, RocketIcon, WrenchIcon } from "lucide-react";
 import {
   VuiButtonPrimary,
   VuiButtonTertiary,
@@ -56,7 +56,7 @@ export const Panel = () => {
           fullHeight
           icon={
             <VuiIcon isEnclosed color="primary" size="xl">
-              <BiSolidWrench />
+              <WrenchIcon />
             </VuiIcon>
           }
         >
@@ -122,7 +122,7 @@ export const Panel = () => {
           backgroundScale="height"
           icon={
             <VuiIcon isEnclosed color="primary" size="xl">
-              <BiBookOpen />
+              <BookOpenIcon />
             </VuiIcon>
           }
           actions={
@@ -149,7 +149,7 @@ export const Panel = () => {
         <VuiPanel
           icon={
             <VuiIcon isEnclosed color="primary" size="xl">
-              <BiHelpCircle />
+              <CircleHelpIcon />
             </VuiIcon>
           }
         >
@@ -172,7 +172,7 @@ export const Panel = () => {
           backgroundScale="width"
           icon={
             <VuiIcon isEnclosed color="primary" size="xl">
-              <BiSolidRocket />
+              <RocketIcon />
             </VuiIcon>
           }
           actions={

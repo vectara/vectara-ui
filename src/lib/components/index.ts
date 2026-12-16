@@ -15,6 +15,7 @@ import { VuiButtonSecondary } from "./button/ButtonSecondary";
 import { VuiButtonTertiary } from "./button/ButtonTertiary";
 import { VuiIconButton } from "./button/IconButton";
 import { VuiCallout } from "./callout/Callout";
+import { EMPTY_STATE_SIZE, VuiEmptyState } from "./emptyState/EmptyState";
 import { VuiCard, VuiSimpleCard } from "./card";
 import { BarChartSeries, VuiBarChart } from "./chart/BarChart";
 import { LineChartSeries, LineChartVariant, VuiLineChart } from "./chart/LineChart";
@@ -217,6 +218,7 @@ export type {
 
 export {
   BADGE_COLOR,
+  EMPTY_STATE_SIZE,
   BUTTON_COLOR,
   BUTTON_SIZE,
   CHART_PALETTE,
@@ -266,6 +268,7 @@ export {
   VuiButtonTertiary,
   VuiIconButton,
   VuiCallout,
+  VuiEmptyState,
   VuiCard,
   VuiChat,
   VuiCheckbox,

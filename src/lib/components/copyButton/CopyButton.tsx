@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { BiCheck, BiClipboard } from "react-icons/bi";
+import { CheckIcon, ClipboardIcon } from "lucide-react";
 import { VuiOptionsButton } from "../optionsButton/OptionsButton";
 import { Props as OptionsButtonProps } from "../optionsButton/OptionsButton";
 import { VuiIcon } from "../icon/Icon";
@@ -38,11 +38,11 @@ export const VuiCopyButton = ({ value, options, label, size = "s", ...rest }: Pr
 
   const icon = isCopied ? (
     <VuiIcon size={sizeToIconSizeMap[size]} color="success">
-      <BiCheck />
+      <CheckIcon />
     </VuiIcon>
   ) : (
     <VuiIcon size={sizeToIconSizeMap[size]}>
-      <BiClipboard />
+      <ClipboardIcon />
     </VuiIcon>
   );
 

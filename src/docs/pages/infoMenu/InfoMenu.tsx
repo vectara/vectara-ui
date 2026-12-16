@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { VuiInfoMenu, VuiButtonSecondary, VuiIcon, VuiOptionsList, VuiSpacer, VuiText } from "../../../lib";
-import { BiSolidUser } from "react-icons/bi";
+import { UserIcon } from "lucide-react";
 
 const options = [
   { value: "edit", label: "Update profile" },
@@ -22,7 +22,7 @@ export const InfoMenu = () => {
           size="m"
           icon={
             <VuiIcon size="m">
-              <BiSolidUser />
+              <UserIcon />
             </VuiIcon>
           }
         >

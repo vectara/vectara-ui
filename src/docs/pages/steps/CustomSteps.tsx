@@ -1,38 +1,38 @@
 import { useState } from "react";
 import { VuiSteps, Steps, StepStatus } from "../../../lib";
-import { BiUser, BiCog, BiCheck, BiPlanet, BiRocket, BiStar } from "react-icons/bi";
+import { CheckIcon, EarthIcon, RocketIcon, SettingsIcon, StarIcon, UserIcon } from "lucide-react";
 import { Subsection } from "../../components/Subsection";
 
 const stepDefinitions = [
   {
     title: "User Registration",
     subTitle: "Create your account",
-    icon: <BiUser />
+    icon: <UserIcon />
   },
   {
     title: "Configuration",
     subTitle: "Set up your preferences",
-    icon: <BiCog />
+    icon: <SettingsIcon />
   },
   {
     title: "Verification",
     subTitle: "Verify your email address",
-    icon: <BiCheck />
+    icon: <CheckIcon />
   },
   {
     title: "Explore Features",
     subTitle: "Discover what you can do",
-    icon: <BiPlanet />
+    icon: <EarthIcon />
   },
   {
     title: "Launch Project",
     subTitle: "Start your first project",
-    icon: <BiRocket />
+    icon: <RocketIcon />
   },
   {
     title: "Celebrate Success",
     subTitle: "You're all set!",
-    icon: <BiStar />
+    icon: <StarIcon />
   }
 ];
 

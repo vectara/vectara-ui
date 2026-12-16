@@ -1,4 +1,4 @@
-import { BiX } from "react-icons/bi";
+import { XIcon } from "lucide-react";
 import classNames from "classnames";
 import { VuiIconButton } from "../../button/IconButton";
 import { VuiFlexContainer } from "../../flex/FlexContainer";
@@ -52,7 +52,7 @@ const VuiItemsInputComponent = <T,>(
               }}
               icon={
                 <VuiIcon size="s">
-                  <BiX />
+                  <XIcon />
                 </VuiIcon>
               }
             />

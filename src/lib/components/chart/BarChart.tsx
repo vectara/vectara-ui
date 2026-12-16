@@ -9,13 +9,15 @@ import {
   YAxis
 } from "recharts";
 import { PatchColor } from "../patch/VuiPatch";
+import { ChartEmptyState } from "./ChartEmptyState";
 import { getChartColor, getChartColorByIndex } from "./palette";
 import {
   chartAxisLineStyle,
   chartLegendProps,
   chartTickStyle,
   chartTooltipProps,
-  chartValueAxisMargin
+  chartValueAxisMargin,
+  chartGridProps
 } from "./chartTheme";
 import { ValueAxis, maxIntervalsForHeight, valueAxisProps, valueExtent } from "./valueAxis";
 
@@ -126,6 +128,14 @@ export const VuiBarChart = ({
     />
   );
 
+  if (data.length === 0) {
+    return (
+      <div className="vuiBarChart" {...rest}>
+        <ChartEmptyState height={height} />
+      </div>
+    );
+  }
+
   return (
     <div className="vuiBarChart" {...rest}>
       <ResponsiveContainer width="100%" height={height}>
@@ -136,9 +146,7 @@ export const VuiBarChart = ({
           syncMethod={syncMethod}
           {...(scale && { margin: chartValueAxisMargin })}
         >
-          {showGrid && (
-            <CartesianGrid stroke="var(--vui-color-border-light)" vertical={isHorizontal} horizontal={!isHorizontal} />
-          )}
+          {showGrid && <CartesianGrid {...chartGridProps} vertical={isHorizontal} horizontal={!isHorizontal} />}
           {categoryAxis}
           {valueAxisElement}
           {showTooltip && (

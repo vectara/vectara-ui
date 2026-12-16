@@ -11,7 +11,7 @@ import {
 } from "recharts";
 import { PatchColor } from "../patch/VuiPatch";
 import { getChartColor, getChartColorByIndex } from "./palette";
-import { chartAxisLineStyle, chartLegendProps, chartTickStyle, chartTooltipProps } from "./chartTheme";
+import { chartAxisLineStyle, chartLegendProps, chartTickStyle, chartTooltipProps, chartGridProps } from "./chartTheme";
 
 export type ScatterSeries = {
   // The points to plot, each holding an x and y value.
@@ -63,11 +63,14 @@ export const VuiScatterChart = ({
     <div className="vuiScatterChart" {...rest}>
       <ResponsiveContainer width="100%" height={height}>
         <RechartsScatterChart>
-          {showGrid && <CartesianGrid stroke="var(--vui-color-border-light)" />}
+          {showGrid && <CartesianGrid {...chartGridProps} />}
           <XAxis type="number" dataKey={xKey} tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} />
           <YAxis type="number" dataKey={yKey} tick={chartTickStyle} axisLine={chartAxisLineStyle} tickLine={false} />
           {showTooltip && (
-            <Tooltip cursor={{ strokeDasharray: "3 3", stroke: "var(--vui-color-border-medium)" }} {...chartTooltipProps} />
+            <Tooltip
+              cursor={{ strokeDasharray: "3 3", stroke: "var(--vui-color-border-medium)" }}
+              {...chartTooltipProps}
+            />
           )}
           {showLegend && <Legend {...chartLegendProps} />}
           {series.map((s, index) => {
@@ -76,7 +79,14 @@ export const VuiScatterChart = ({
             // surface color so it lifts above the points it overlaps.
             const renderActivePoint = ({ cx, cy }: ActivePointProps) =>
               hoveredSeries === index ? (
-                <circle cx={cx} cy={cy} r={ACTIVE_RADIUS} fill={color} stroke="var(--vui-color-empty-shade)" strokeWidth={2} />
+                <circle
+                  cx={cx}
+                  cy={cy}
+                  r={ACTIVE_RADIUS}
+                  fill={color}
+                  stroke="var(--vui-color-empty-shade)"
+                  strokeWidth={2}
+                />
               ) : (
                 <circle cx={cx} cy={cy} r={DEFAULT_RADIUS} fill={color} />
               );

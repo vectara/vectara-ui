@@ -54,6 +54,7 @@
     "copyfiles": "^2.4.1",
     "diff": "^5.2.2",
     "lodash": "^4.17.21",
+    "lucide-react": "^1.88.0",
     "markdown-to-jsx": "^9.10.2",
     "postcss": "^8.4.14",
     "prismjs": "^1.29.0",

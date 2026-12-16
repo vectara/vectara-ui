@@ -1,7 +1,7 @@
 .vuiCard {
   display: flex;
   flex-direction: column;
-  border-radius: $sizeXs;
+  border-radius: $radiusCard;
   width: 100%;
   overflow: hidden;
 }
@@ -62,6 +62,10 @@
     align-items: flex-start;
     text-align: left;
   }
+}
+
+.vuiCard__header .vuiTitle {
+  font-weight: $fontWeightStrong;
 }
 
 .vuiCard__header {
@@ -170,7 +174,7 @@
 }
 
 .vuiSimpleCard {
-  border-radius: $sizeXs;
+  border-radius: $radiusCard;
   width: 100%;
   text-align: left;
   text-decoration: none;
@@ -182,7 +186,7 @@
   transition: box-shadow $transitionSpeed, border-color $transitionSpeed;
 
   &:hover {
-    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+    box-shadow: $shadowSmallEnd;
   }
 }
 

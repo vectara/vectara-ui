@@ -19,3 +19,6 @@ export const chartLegendProps = { wrapperStyle: { fontSize: 12, color: "var(--vu
 // Room for a value-axis label centered on the top tick, which the 5px default
 // margin would clip.
 export const chartValueAxisMargin = { top: 10, right: 5, bottom: 5, left: 5 };
+
+// Dashed, faint gridlines keep the data in front of the scaffolding.
+export const chartGridProps = { stroke: "var(--vui-color-border-light)", strokeDasharray: "3 4" };

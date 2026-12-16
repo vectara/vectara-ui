@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FocusOn } from "react-focus-on";
-import { BiClipboard, BiFullscreen, BiX } from "react-icons/bi";
+import { ClipboardIcon, MaximizeIcon, XIcon } from "lucide-react";
 import classNames from "classnames";
 import Prism from "prismjs";
 import "prismjs/themes/prism.css";
@@ -99,7 +99,7 @@ export const VuiCode = ({
           size="xs"
           icon={
             <VuiIcon>
-              <BiFullscreen />
+              <MaximizeIcon />
             </VuiIcon>
           }
           aria-label="Full screen"
@@ -115,7 +115,7 @@ export const VuiCode = ({
           size="xs"
           icon={
             <VuiIcon>
-              <BiClipboard />
+              <ClipboardIcon />
             </VuiIcon>
           }
           aria-label="Copy to clipboard"
@@ -187,7 +187,7 @@ export const VuiCode = ({
                           size="m"
                           icon={
                             <VuiIcon>
-                              <BiClipboard />
+                              <ClipboardIcon />
                             </VuiIcon>
                           }
                           aria-label="Copy to clipboard"
@@ -206,7 +206,7 @@ export const VuiCode = ({
                         size="m"
                         icon={
                           <VuiIcon>
-                            <BiX />
+                            <XIcon />
                           </VuiIcon>
                         }
                         aria-label="Exit fullscreen code"

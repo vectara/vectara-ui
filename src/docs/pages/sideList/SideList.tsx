@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiAlarm, BiError } from "react-icons/bi";
+import { AlarmClockIcon, TriangleAlertIcon } from "lucide-react";
 import { VuiIcon, VuiSideList, VuiSideListButton } from "../../../lib";
 
 export const SideList = () => {
@@ -16,7 +16,7 @@ export const SideList = () => {
 
         <VuiSideListButton href="http://www.vectara.com">I'm a link</VuiSideListButton>
 
-        <VuiSideListButton onClick={() => setHasIcon((prev) => !prev)} icon={hasIcon && <BiAlarm />}>
+        <VuiSideListButton onClick={() => setHasIcon((prev) => !prev)} icon={hasIcon && <AlarmClockIcon />}>
           Set notification time
         </VuiSideListButton>
 
@@ -25,7 +25,7 @@ export const SideList = () => {
           append={
             hasAppend && (
               <VuiIcon color="danger" size="s">
-                <BiError />
+                <TriangleAlertIcon />
               </VuiIcon>
             )
           }

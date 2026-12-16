@@ -1,4 +1,4 @@
-import { BiLinkExternal, BiStar } from "react-icons/bi";
+import { ExternalLinkIcon, StarIcon } from "lucide-react";
 import {
   BUTTON_COLOR,
   VuiIconButton,
@@ -18,7 +18,7 @@ export const IconButton = () => {
 
   const icon = (
     <VuiIcon>
-      <BiStar />
+      <StarIcon />
     </VuiIcon>
   );
 
@@ -106,7 +106,7 @@ export const IconButton = () => {
               disabledReason="Explains why the button is disabled"
               icon={
                 <VuiIcon>
-                  <BiLinkExternal />
+                  <ExternalLinkIcon />
                 </VuiIcon>
               }
             />

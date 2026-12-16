@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiCog } from "react-icons/bi";
+import { SettingsIcon } from "lucide-react";
 import { VuiPopover } from "../popover/Popover";
 import { VuiIcon } from "../icon/Icon";
 import { VuiIconButton } from "../button/IconButton";
@@ -25,7 +25,7 @@ export const OptionsMenu = ({ isWordHighlightEnabled, setIsWordHighlightEnabled 
           color="neutral"
           icon={
             <VuiIcon>
-              <BiCog />
+              <SettingsIcon />
             </VuiIcon>
           }
         />

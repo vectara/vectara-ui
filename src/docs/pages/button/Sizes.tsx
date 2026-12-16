@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BiStar } from "react-icons/bi";
+import { StarIcon } from "lucide-react";
 import {
   BUTTON_SIZE,
   VuiButtonPrimary,
@@ -18,7 +18,7 @@ export const Sizes = () => {
 
   const icon = (
     <VuiIcon>
-      <BiStar />
+      <StarIcon />
     </VuiIcon>
   );
 

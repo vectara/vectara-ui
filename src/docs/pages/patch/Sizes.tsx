@@ -1,4 +1,4 @@
-import { BiCompass } from "react-icons/bi";
+import { CompassIcon } from "lucide-react";
 import { VuiPatch, VuiFlexContainer, VuiIcon } from "../../../lib";
 
 const sizes = ["xs", "s", "m"] as const;
@@ -10,7 +10,7 @@ export const Sizes = () => {
         <div>
           <VuiPatch color="primary" size={size}>
             <VuiIcon>
-              <BiCompass />
+              <CompassIcon />
             </VuiIcon>
           </VuiPatch>
         </div>

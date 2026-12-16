@@ -12,35 +12,35 @@
 // Color
 $color: (
   accent: (
-    "border-color": var(--vui-color-accent-border),
+    "border-color": var(--vui-color-accent-shade),
     "background-color": var(--vui-color-accent-background)
   ),
   primary: (
-    "border-color": var(--vui-color-primary-border),
+    "border-color": var(--vui-color-primary-shade),
     "background-color": var(--vui-color-primary-background)
   ),
   success: (
-    "border-color": var(--vui-color-success-border),
+    "border-color": var(--vui-color-success-shade),
     "background-color": var(--vui-color-success-background)
   ),
   warning: (
-    "border-color": var(--vui-color-warning-border),
+    "border-color": var(--vui-color-warning-shade),
     "background-color": var(--vui-color-warning-background)
   ),
   danger: (
-    "border-color": var(--vui-color-danger-border),
+    "border-color": var(--vui-color-danger-shade),
     "background-color": var(--vui-color-danger-background)
   ),
   neutral: (
-    "border-color": var(--vui-color-medium-shade),
+    "border-color": var(--vui-color-subdued-shade),
     "background-color": var(--vui-color-light-shade)
   )
 );
 
 @each $colorName, $colorValue in $color {
   .vuiCallout--#{$colorName} {
-    border-radius: $sizeXxxs;
-    border: 1px solid #{map.get($colorValue, "border-color")};
+    border-radius: $radiusTag;
+    border-left: 3px solid #{map.get($colorValue, "border-color")};
     background-color: #{map.get($colorValue, "background-color")};
   }
 }

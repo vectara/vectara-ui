@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { VuiIcon, VuiIconButton, VuiPopover } from "../../../lib";
-import { BiCaretDown } from "react-icons/bi";
+import { ChevronDownIcon } from "lucide-react";
 
 export const IconButton = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,7 @@ export const IconButton = () => {
           aria-label="Example button"
           icon={
             <VuiIcon>
-              <BiCaretDown />
+              <ChevronDownIcon />
             </VuiIcon>
           }
           color="neutral"
