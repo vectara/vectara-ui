@@ -9,7 +9,10 @@ import {
   VuiSelect,
   VuiSpacer,
   VuiText,
+  VuiTab,
+  VuiTabs,
   VuiTextColor,
+  VuiTitle,
   VuiToggle
 } from "../../../lib";
 import { VuiTable } from "../../../lib/components/table/Table";
@@ -34,6 +37,8 @@ export const Table = () => {
   const [isResponsive, setIsResponsive] = useState(true);
   const [hasExpandableRows, setHasExpandableRows] = useState(true);
   const [hasStatusIndicator, setHasStatusIndicator] = useState(false);
+  const [hasTileRenderer, setHasTileRenderer] = useState(true);
+  const [displayMode, setDisplayMode] = useState<"table" | "tiles">("table");
 
   // Table state
   const [isLoading, setIsLoading] = useState(true);
@@ -221,6 +226,35 @@ export const Table = () => {
       }
     }
   ];
+
+  const tileRenderer = (person: Person) => (
+    <>
+      <VuiTitle size="xs">
+        <h3>
+          <VuiLink onClick={() => setActiveRowId(person.id)}>{person.name}</VuiLink>
+        </h3>
+      </VuiTitle>
+
+      <VuiText size="xs">
+        <p>
+          <VuiTextColor color="subdued">{person.role.join(", ")}</VuiTextColor>
+        </p>
+      </VuiText>
+
+      <VuiSpacer size="s" />
+
+      <VuiText size="s">
+        <p>{person.description}</p>
+      </VuiText>
+
+      <VuiSpacer size="s" />
+
+      <VuiBadge color={person.status === "Active" ? "success" : "neutral"}>{person.status}</VuiBadge>
+    </>
+  );
+
+  // Tiles mode requires a tile renderer.
+  const displayProps = hasTileRenderer ? { displayMode, tileRenderer } : {};
 
   const actions = [
     {
@@ -410,14 +444,42 @@ export const Table = () => {
             onChange={(e) => setHasStatusIndicator(e.target.checked)}
           />
         </VuiFlexItem>
+
+        <VuiFlexItem shrink={false}>
+          <VuiToggle
+            label="Has tile renderer"
+            checked={hasTileRenderer}
+            onChange={(e) => {
+              setHasTileRenderer(e.target.checked);
+              // Tiles mode requires a tile renderer.
+              if (!e.target.checked) setDisplayMode("table");
+            }}
+          />
+        </VuiFlexItem>
       </VuiFlexContainer>
 
       <VuiSpacer size="xl" />
+
+      {hasTileRenderer && (
+        <>
+          <VuiTabs tabStyle="enclosed" size="s">
+            <VuiTab isActive={displayMode === "table"} onClick={() => setDisplayMode("table")}>
+              Table
+            </VuiTab>
+            <VuiTab isActive={displayMode === "tiles"} onClick={() => setDisplayMode("tiles")}>
+              Tiles
+            </VuiTab>
+          </VuiTabs>
+
+          <VuiSpacer size="m" />
+        </>
+      )}
 
       {/* TODO: Encapsulate search and sort state in a table hook that can be configured with a fetch callback */}
       {/* TODO: Async sorting */}
 
       <VuiTable
+        {...displayProps}
         data-testid="peopleTable"
         isLoading={isLoading}
         idField="id"
