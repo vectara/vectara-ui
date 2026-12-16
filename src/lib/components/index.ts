@@ -132,6 +132,7 @@ import { VuiStepsVertical, StepVertical, StepsVertical, StepVerticalStatus } fro
 import { SKELETON_COLOR, VuiSkeleton } from "./skeleton/Skeleton";
 import { VuiSummary, VuiSummaryCitation } from "./summary";
 import { VuiTable } from "./table/Table";
+import { TableFooterRow, TableGroup } from "./table/types";
 import { VuiSpans } from "./spans/Spans";
 import { SpansRow } from "./spans/types";
 import { VuiTab } from "./tabs/Tab";
@@ -208,6 +209,8 @@ export type {
   StepVertical,
   StepsVertical,
   StepVerticalStatus,
+  TableFooterRow,
+  TableGroup,
   TabNavigatorRoute,
   TabSize,
   Tree,
