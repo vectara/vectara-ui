@@ -6,6 +6,8 @@ import { VuiIcon } from "../icon/Icon";
 import { VuiButtonSecondary } from "../button/ButtonSecondary";
 import { Action } from "./TableRowActions";
 import { Row } from "./types";
+import { VuiTextColor } from "../typography/TextColor";
+import { VuiText } from "../typography/Text";
 
 export type Props<T> = {
   selectedRows: any;
@@ -49,17 +51,27 @@ export const VuiTableBulkActions = <T extends Row>({ selectedRows, actions }: Pr
           </VuiButtonSecondary>
         }
       >
-        <VuiOptionsList
-          onSelectOption={() => {
-            setIsOpen(false);
-          }}
-          options={actions.map(({ href, ...action }) => ({
-            ...action,
-            href: href?.(selectedRows),
-            value: selectedRows
-          }))}
-          size="m"
-        />
+        {actions.length === 0 ? (
+          <div className="vuiTableBulkActions__noActions">
+            <VuiText>
+              <p>
+                <VuiTextColor color="subdued">No actions available.</VuiTextColor>
+              </p>
+            </VuiText>
+          </div>
+        ) : (
+          <VuiOptionsList
+            onSelectOption={() => {
+              setIsOpen(false);
+            }}
+            options={actions.map(({ href, ...action }) => ({
+              ...action,
+              href: href?.(selectedRows),
+              value: selectedRows
+            }))}
+            size="m"
+          />
+        )}
       </VuiPopover>
     );
   }

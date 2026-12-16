@@ -1,5 +1,51 @@
 $tableResponsiveBreakpointMedium: 800px;
 $tableResponsiveBreakpointSmall: 500px;
+$tableTileMinWidth: 320px;
+
+// Lays out a row as a tile, with the checkbox in the top left and the actions in the top right.
+// Without either of them, the tile's content moves up to the first grid row.
+@mixin tableTile {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  // Absorb the extra height of tiles that are stretched to match their neighbors.
+  align-content: start;
+  gap: $sizeS;
+  padding: $sizeM;
+
+  & > td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+  }
+
+  & > .vuiTableRowColumn {
+    display: none;
+  }
+
+  // Keep the controls clickable if the content stretches a link over the whole tile.
+  & > .vuiTableRowSelect,
+  & > .vuiTableRowActions {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  & > .vuiTableRowSelect {
+    grid-column: 1;
+  }
+
+  & > .vuiTableRowActions {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  & > .vuiTableRowTile {
+    grid-column: 1 / -1;
+  }
+}
 
 .vuiTableWrapper {
   // Needed for responsive styles.
@@ -23,6 +69,10 @@ $tableResponsiveBreakpointSmall: 500px;
   position: absolute;
   top: 0;
   width: 100%;
+}
+
+.vuiTableBulkActions__noActions {
+  padding: $sizeXs $sizeM;
 }
 
 .vuiTable {
@@ -80,6 +130,11 @@ $tableResponsiveBreakpointSmall: 500px;
     vertical-align: middle;
     word-break: break-word;
   }
+}
+
+// Tiles replace the columns in tiles mode and in narrow containers.
+.vuiTableRowTile {
+  display: none;
 }
 
 .vuiTableHeader__responsiveSelectAllCheckbox {
@@ -192,11 +247,61 @@ $tableResponsiveBreakpointSmall: 500px;
   }
 }
 
+@container (width < #{$tableResponsiveBreakpointMedium}) {
+  .vuiTable--responsive {
+    & > tbody > tr.vuiTableRow--tile:not(.vuiTableRowExpandedContent) {
+      @include tableTile;
+    }
+  }
+}
+
 @container (width < #{$tableResponsiveBreakpointSmall}) {
   .vuiTable--responsive {
     & > tbody > tr:not(.vuiTableRowExpandedContent) {
       grid-template-columns: 1fr;
     }
+  }
+}
+
+.vuiTable--tiles {
+  display: block;
+
+  & > tbody {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(#{$tableTileMinWidth}, 100%), 1fr));
+    gap: $sizeM;
+  }
+
+  & > tbody > tr.vuiTableRow--tile {
+    @include tableTile;
+    border: 1px solid var(--vui-color-border-light);
+    border-radius: $sizeXs;
+
+    &.vuiTableRow-isBeingActedUpon,
+    &:not(.vuiTableRow--inert):hover {
+      border-bottom-color: var(--vui-color-border-light);
+    }
+
+    &.vuiTableRow-isSelected,
+    &.vuiTableRow-isSelected:not(.vuiTableRow--inert):hover {
+      border-color: var(--vui-color-primary-shade);
+    }
+
+    & > .vuiTableRowTileExpandedContent {
+      position: relative;
+      z-index: 1;
+      grid-column: 1 / -1;
+      min-width: 0;
+      padding-top: $sizeS;
+      border-top: 1px solid var(--vui-color-border-light);
+    }
+  }
+
+  // Loading, empty, and error states span all of the tiles' columns.
+  & > tbody > .vuiTableRow--inert {
+    display: grid;
+    grid-column: 1 / -1;
+    border-bottom: none;
   }
 }
 
