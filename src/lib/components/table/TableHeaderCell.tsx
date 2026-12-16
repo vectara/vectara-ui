@@ -45,7 +45,7 @@ export const VuiTableHeaderCell = <T extends Row>({ column, onSort, sortDirectio
   });
 
   return (
-    <VuiFlexContainer spacing="xxs" alignItems="center" justifyContent="start">
+    <VuiFlexContainer spacing="xxs" alignItems="center" justifyContent={column.align === "right" ? "end" : "start"}>
       {onSort && isSortable ? (
         <VuiTooltip tip={ariaLabel}>
           <button className="vuiTableHeaderCell--sortable" onClick={handleSort} aria-label={ariaLabel} type="button">

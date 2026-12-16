@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { UIEvent, useState } from "react";
 import classNames from "classnames";
 import { BiChevronDown, BiChevronRight } from "react-icons/bi";
 import { TextInputProps, VuiCheckbox, VuiTextInput } from "../form";
@@ -16,7 +16,10 @@ import { VuiSpinner } from "../spinner/Spinner";
 import { VuiTableContent } from "./TableContent";
 import { VuiButtonSecondary } from "../button/ButtonSecondary";
 import { VuiIconButton } from "../button/IconButton";
-import { Column, OnSort, Row } from "./types";
+import { VuiTableFooter } from "./TableFooter";
+import { VuiTableGroupHeading } from "./TableGroupHeading";
+import { isRowClick } from "./isRowClick";
+import { Column, OnSort, Row, TableFooterRow, TableGroup } from "./types";
 import { VuiIcon } from "../icon/Icon";
 import { testIdify } from "../../utils";
 
@@ -31,14 +34,18 @@ const isComplexPagination = (pagination: Pagination | Pager): pagination is Pagi
   return (pagination as Pagination).onSelectPage !== undefined;
 };
 
-type Props<T> = BaseProps<T> & DisplayProps<T>;
+type Props<T> = BaseProps<T> & RowsProps<T> & DisplayProps<T>;
 
 type BaseProps<T> = {
   isLoading?: boolean;
   idField: keyof T | ((row: T) => string);
   rowDecorator?: (row: T) => React.HTMLAttributes<HTMLTableRowElement>;
+  // Called when the user clicks a row, but not something interactive within it. Keyboards can't reach this, so the row
+  // also needs a link or button that does the same thing.
+  onRowClick?: (row: T) => void;
   columns: Column<T>[];
-  rows: T[];
+  // Rows beneath the body, such as totals. They're hidden when the body shows a loading, empty, or error state.
+  footerRows?: TableFooterRow[];
   actions?: TableRowActionsProps<T>["actions"];
   actionsTestIdProvider?: (row: T) => string;
   reloadTestId?: string;
@@ -56,11 +63,18 @@ type BaseProps<T> = {
   isDisabled?: boolean;
   bodyStyle?: BodyStyle;
   isHeaderSticky?: boolean;
+  isHeaderVisible?: boolean;
+  // Keeps the first column in place while the table scrolls sideways. It has no effect on tiles or on the responsive
+  // layout, because neither has columns. Set isResponsive to false to scroll in narrow containers, too.
+  isFirstColumnSticky?: boolean;
   isResponsive?: boolean;
   collapsedContent?: (row: T) => React.ReactNode;
   defaultSortColumn?: string;
   defaultSortDirection?: "asc" | "desc";
 };
+
+// Row IDs must be unique across all of the groups.
+type RowsProps<T> = { rows: T[]; groups?: undefined } | { rows?: undefined; groups: TableGroup<T>[] };
 
 // Renders only a tile's content. The table adds the row's checkbox, actions, and expand toggle.
 type TileRenderer<T> = (row: T) => React.ReactNode;
@@ -92,8 +106,11 @@ export const VuiTable = <T extends Row>({
   isLoading,
   idField,
   rowDecorator,
+  onRowClick,
   columns,
-  rows,
+  rows: ungroupedRows,
+  groups,
+  footerRows,
   actions,
   actionsTestIdProvider,
   reloadTestId,
@@ -111,6 +128,8 @@ export const VuiTable = <T extends Row>({
   isDisabled = false,
   bodyStyle,
   isHeaderSticky,
+  isHeaderVisible = true,
+  isFirstColumnSticky = false,
   isResponsive = true,
   collapsedContent,
   defaultSortColumn,
@@ -123,6 +142,7 @@ export const VuiTable = <T extends Row>({
   const [sortColumn, setSortColumn] = useState<string | null>(defaultSortColumn ?? null);
   const [sortDirection, setSortDirection] = useState<"asc" | "desc" | "none">(defaultSortDirection ?? "none");
   const [expandedRowIds, setExpandedRowIds] = useState<Set<string>>(new Set());
+  const [isScrolledSideways, setIsScrolledSideways] = useState(false);
 
   const { bulkActions, isRowSelectable, onSelectRow, selectedRows } = selection || {};
   const { value: searchValue } = search || {};
@@ -138,7 +158,9 @@ export const VuiTable = <T extends Row>({
     onSort?.(columnName, direction);
   };
 
-  const isEmpty = !isLoading && rows.length === 0;
+  const rows = groups ? groups.flatMap((group) => group.rows) : ungroupedRows;
+  // A group without rows still shows its heading.
+  const isEmpty = !isLoading && rows.length === 0 && !groups?.length;
   // The user interacts with the table rows by selecting them or performing actions on them.
   // This is only allowed if there is no “content” (which is an error or similar state that
   // replaces the rows), and if it’s not in a loading state or empty state.
@@ -162,7 +184,20 @@ export const VuiTable = <T extends Row>({
   const hasSearch = search !== undefined;
   const hasBulkActions = bulkActions !== undefined;
   const hasExpandableRows = collapsedContent !== undefined;
-  const columnCount = columns.length + (onSelectRow ? 1 : 0) + (actions || hasExpandableRows ? 1 : 0);
+  const hasSelectColumn = Boolean(onSelectRow);
+  const hasActionsColumn = Boolean(actions) || hasExpandableRows;
+  const columnCount = columns.length + (hasSelectColumn ? 1 : 0) + (hasActionsColumn ? 1 : 0);
+  const hasStickyColumn = isFirstColumnSticky && !isTiles;
+  // The checkboxes precede the first column, so they stick with it.
+  const stickySelectClasses = classNames({ "vuiTableCell--sticky": hasStickyColumn });
+  const getColumnClasses = (column: Column<T>) => {
+    const isSticky = hasStickyColumn && column === columns[0];
+    return classNames({
+      "vuiTableCell--alignRight": column.align === "right",
+      "vuiTableCell--sticky": isSticky,
+      "vuiTableCell--stickyAfterSelect": isSticky && hasSelectColumn
+    });
+  };
 
   const classes = classNames(
     "vuiTable",
@@ -172,9 +207,168 @@ export const VuiTable = <T extends Row>({
       "vuiTable--responsive": isResponsive && !isTiles,
       "vuiTable--tiles": isTiles,
       "vuiTable--notSelectable": !selection,
-      "vuiTable--noActions": !actions
+      "vuiTable--noActions": !actions,
+      "vuiTable--noHeader": !isHeaderVisible,
+      "vuiTable--stickyFirstColumn": hasStickyColumn
     },
     className
+  );
+
+  const renderRow = (row: T, rowIndex: number) => {
+    const rowId = extractId(row, idField);
+    const rowAttributes = rowDecorator?.(row) ?? {};
+    const { className: rowClassNameAttribute, onClick: onClickAttribute, ...restRowAttributes } = rowAttributes;
+    const isExpanded = expandedRowIds.has(rowId);
+    const rowClassName = classNames(rowClassNameAttribute, {
+      "vuiTableRow-isBeingActedUpon": rowBeingActedUpon === row,
+      "vuiTableRow--hasActions": Boolean(actions) || hasExpandableRows,
+      "vuiTableRow--isSelectable": Boolean(onSelectRow),
+      "vuiTableRow--isClickable": Boolean(onRowClick),
+      "vuiTableRow--expanded": isExpanded,
+      "vuiTableRow--tile": hasTile,
+      "vuiTableRow-isSelected": selectedIds[rowId],
+      "vuiTableRow-isActive": activeRowId === rowId
+    });
+
+    const onClick = onRowClick
+      ? (event: React.MouseEvent<HTMLTableRowElement>) => {
+          onClickAttribute?.(event);
+          if (isRowClick(event)) onRowClick(row);
+        }
+      : onClickAttribute;
+
+    const toggleExpand = () => {
+      setExpandedRowIds((prev) => {
+        const next = new Set(prev);
+        if (next.has(rowId)) {
+          next.delete(rowId);
+        } else {
+          next.add(rowId);
+        }
+        return next;
+      });
+    };
+
+    return (
+      <React.Fragment key={rowId}>
+        <tr className={rowClassName} onClick={onClick} {...restRowAttributes}>
+          {/* Checkbox column */}
+          {onSelectRow && (
+            <td className={classNames("vuiTableRowSelect", stickySelectClasses)}>
+              <VuiTableCell>
+                <VuiCheckbox
+                  disabled={isRowSelectable ? !isRowSelectable(row) : undefined}
+                  checked={selectedIds[rowId] ?? false}
+                  onChange={() => {
+                    if (selectedIds[rowId]) {
+                      delete selectedIds[rowId];
+                    } else {
+                      selectedIds[rowId] = true;
+                    }
+
+                    const selectedRowIds = Object.keys(selectedIds);
+                    // Map selected row IDs to selected rows.
+                    const selectedRows = selectedRowIds
+                      .map((id) => rows.find((row) => extractId(row, idField) === id))
+                      .filter((row): row is T => row !== undefined);
+                    onSelectRow(selectedRows);
+                  }}
+                />
+              </VuiTableCell>
+            </td>
+          )}
+
+          {/* Row info */}
+          {!isTiles &&
+            columns.map((column) => {
+              const { name, render, className, testId, title } = column;
+              const cellClasses = classNames("vuiTableRowColumn", className, getColumnClasses(column), {
+                "vuiTableCell--truncate": column.truncate
+              });
+
+              return (
+                <td
+                  key={name}
+                  className={cellClasses}
+                  data-testid={typeof testId === "function" ? testId(row) : testId}
+                  title={title?.(row)}
+                >
+                  <VuiTableCell column={column}>{render ? render(row, rowIndex) : row[column.name]}</VuiTableCell>
+                </td>
+              );
+            })}
+
+          {/* Tile */}
+          {hasTile && <td className="vuiTableRowTile">{tileRenderer(row)}</td>}
+
+          {/* Actions column */}
+          {hasActionsColumn && (
+            <td className="vuiTableRowActions">
+              <VuiFlexContainer alignItems="center" justifyContent="end" spacing="xs">
+                {actions && (
+                  <VuiFlexItem grow={false}>
+                    <VuiTableRowActions
+                      row={row}
+                      actions={actions}
+                      onToggle={(isSelected: boolean) => {
+                        if (isSelected) {
+                          setRowBeingActedUpon(row);
+                        } else {
+                          setRowBeingActedUpon(undefined);
+                        }
+                      }}
+                      testId={actionsTestIdProvider?.(row) ?? undefined}
+                    />
+                  </VuiFlexItem>
+                )}
+                {hasExpandableRows && (
+                  <VuiFlexItem grow={false} className="vuiTableRowExpandToggle">
+                    <VuiIconButton
+                      icon={<VuiIcon>{isExpanded ? <BiChevronDown /> : <BiChevronRight />}</VuiIcon>}
+                      size="s"
+                      color="neutral"
+                      aria-label={isExpanded ? "Collapse row" : "Expand row"}
+                      onClick={toggleExpand}
+                      data-testid={`expandToggle-${testIdify(rowId)}`}
+                    />
+                  </VuiFlexItem>
+                )}
+              </VuiFlexContainer>
+            </td>
+          )}
+
+          {/* A separate row would take up its own place among the tiles, so expand within the tile. */}
+          {hasExpandableRows && isExpanded && isTiles && (
+            <td className="vuiTableRowTileExpandedContent">{collapsedContent(row)}</td>
+          )}
+        </tr>
+
+        {/* Expanded content row */}
+        {hasExpandableRows && isExpanded && !isTiles && (
+          <tr className="vuiTableRowExpandedContent vuiTableRow--inert">
+            <td className="vuiTableRowExpandedContent__cell" colSpan={columnCount}>
+              {collapsedContent(row)}
+            </td>
+          </tr>
+        )}
+      </React.Fragment>
+    );
+  };
+
+  // Row indices continue from one group to the next.
+  let nextRowIndex = 0;
+  const renderGroup = (group: TableGroup<T>) => (
+    <tbody key={group.id} data-testid={group.testId}>
+      <VuiTableGroupHeading
+        group={group}
+        columns={columns}
+        columnCount={columnCount}
+        hasSelectColumn={hasSelectColumn}
+        hasActionsColumn={hasActionsColumn}
+        isFirstColumnSticky={hasStickyColumn}
+      />
+      {group.rows.map((row) => renderRow(row, nextRowIndex++))}
+    </tbody>
   );
 
   let tableContent;
@@ -206,138 +400,7 @@ export const VuiTable = <T extends Row>({
       </VuiTableContent>
     );
   } else {
-    tableContent = rows.map((row, rowIndex) => {
-      const rowId = extractId(row, idField);
-      const rowAttributes = rowDecorator?.(row) ?? {};
-      const { className: rowClassNameAttribute, ...restRowAttributes } = rowAttributes;
-      const isExpanded = expandedRowIds.has(rowId);
-      const rowClassName = classNames(rowClassNameAttribute, {
-        "vuiTableRow-isBeingActedUpon": rowBeingActedUpon === row,
-        "vuiTableRow--hasActions": Boolean(actions) || hasExpandableRows,
-        "vuiTableRow--isSelectable": Boolean(onSelectRow),
-        "vuiTableRow--expanded": isExpanded,
-        "vuiTableRow--tile": hasTile,
-        "vuiTableRow-isSelected": selectedIds[rowId],
-        "vuiTableRow-isActive": activeRowId === rowId
-      });
-
-      const toggleExpand = () => {
-        setExpandedRowIds((prev) => {
-          const next = new Set(prev);
-          if (next.has(rowId)) {
-            next.delete(rowId);
-          } else {
-            next.add(rowId);
-          }
-          return next;
-        });
-      };
-
-      return (
-        <React.Fragment key={rowId}>
-          <tr className={rowClassName} {...restRowAttributes}>
-            {/* Checkbox column */}
-            {onSelectRow && (
-              <td className="vuiTableRowSelect">
-                <VuiTableCell>
-                  <VuiCheckbox
-                    disabled={isRowSelectable ? !isRowSelectable(row) : undefined}
-                    checked={selectedIds[rowId] ?? false}
-                    onChange={() => {
-                      if (selectedIds[rowId]) {
-                        delete selectedIds[rowId];
-                      } else {
-                        selectedIds[rowId] = true;
-                      }
-
-                      const selectedRowIds = Object.keys(selectedIds);
-                      // Map selected row IDs to selected rows.
-                      const selectedRows = selectedRowIds
-                        .map((id) => rows.find((row) => extractId(row, idField) === id))
-                        .filter((row): row is T => row !== undefined);
-                      onSelectRow(selectedRows);
-                    }}
-                  />
-                </VuiTableCell>
-              </td>
-            )}
-
-            {/* Row info */}
-            {!isTiles &&
-              columns.map((column) => {
-                const { name, render, className, testId, title } = column;
-                const cellClasses = classNames("vuiTableRowColumn", className, {
-                  "vuiTableCell--truncate": column.truncate
-                });
-
-                return (
-                  <td
-                    key={name}
-                    className={cellClasses}
-                    data-testid={typeof testId === "function" ? testId(row) : testId}
-                    title={title?.(row)}
-                  >
-                    <VuiTableCell column={column}>{render ? render(row, rowIndex) : row[column.name]}</VuiTableCell>
-                  </td>
-                );
-              })}
-
-            {/* Tile */}
-            {hasTile && <td className="vuiTableRowTile">{tileRenderer(row)}</td>}
-
-            {/* Actions column */}
-            {(actions || hasExpandableRows) && (
-              <td className="vuiTableRowActions">
-                <VuiFlexContainer alignItems="center" justifyContent="end" spacing="xs">
-                  {actions && (
-                    <VuiFlexItem grow={false}>
-                      <VuiTableRowActions
-                        row={row}
-                        actions={actions}
-                        onToggle={(isSelected: boolean) => {
-                          if (isSelected) {
-                            setRowBeingActedUpon(row);
-                          } else {
-                            setRowBeingActedUpon(undefined);
-                          }
-                        }}
-                        testId={actionsTestIdProvider?.(row) ?? undefined}
-                      />
-                    </VuiFlexItem>
-                  )}
-                  {hasExpandableRows && (
-                    <VuiFlexItem grow={false} className="vuiTableRowExpandToggle">
-                      <VuiIconButton
-                        icon={<VuiIcon>{isExpanded ? <BiChevronDown /> : <BiChevronRight />}</VuiIcon>}
-                        size="s"
-                        color="neutral"
-                        aria-label={isExpanded ? "Collapse row" : "Expand row"}
-                        onClick={toggleExpand}
-                        data-testid={`expandToggle-${testIdify(rowId)}`}
-                      />
-                    </VuiFlexItem>
-                  )}
-                </VuiFlexContainer>
-              </td>
-            )}
-
-            {/* A separate row would take up its own place among the tiles, so expand within the tile. */}
-            {hasExpandableRows && isExpanded && isTiles && (
-              <td className="vuiTableRowTileExpandedContent">{collapsedContent(row)}</td>
-            )}
-          </tr>
-
-          {/* Expanded content row */}
-          {hasExpandableRows && isExpanded && !isTiles && (
-            <tr className="vuiTableRowExpandedContent vuiTableRow--inert">
-              <td className="vuiTableRowExpandedContent__cell" colSpan={columnCount}>
-                {collapsedContent(row)}
-              </td>
-            </tr>
-          )}
-        </React.Fragment>
-      );
-    });
+    tableContent = rows.map(renderRow);
   }
 
   const selectAllCheckboxProps = {
@@ -363,15 +426,28 @@ export const VuiTable = <T extends Row>({
     "data-testid": "selectAllRowsCheckbox"
   };
 
+  const actionsHeaderClasses = classNames("vuiTableHeaderActions", {
+    "vuiTableHeaderActions--extended": actions && hasExpandableRows
+  });
+
   // Tiles have no header row, so the select-all checkbox always appears above them.
   const hasTilesSelectAll = isTiles && onSelectRow !== undefined;
 
   // @ts-expect-error data-testid doesn't exist on {}.
   const { "data-testid": dataTestId, ...restProps } = rest;
 
+  const wrapperClasses = classNames("vuiTableWrapper", {
+    "vuiTableWrapper--stickyFirstColumn": hasStickyColumn,
+    "vuiTableWrapper--scrolledSideways": hasStickyColumn && isScrolledSideways
+  });
+
+  const onScroll = hasStickyColumn
+    ? (event: UIEvent<HTMLDivElement>) => setIsScrolledSideways(event.currentTarget.scrollLeft > 0)
+    : undefined;
+
   return (
     // @ts-expect-error React doesn't support inert yet
-    <div className="vuiTableWrapper" inert={isDisabled ? "" : null} data-testid={dataTestId}>
+    <div className={wrapperClasses} inert={isDisabled ? "" : null} data-testid={dataTestId} onScroll={onScroll}>
       {isDisabled && <div className="vuiTableBlock" />}
       {(hasSearch ||
         hasTilesSelectAll ||
@@ -441,12 +517,23 @@ export const VuiTable = <T extends Row>({
       )}
 
       <table className={classes} {...restProps}>
-        {!isTiles && (
+        {/* Without a header, nothing else sets the columns' widths. */}
+        {!isTiles && !isHeaderVisible && (
+          <colgroup>
+            {hasSelectColumn && <col className="vuiTableHeaderSelect" />}
+            {columns.map(({ name, width }) => (
+              <col key={name} style={width ? { width } : undefined} />
+            ))}
+            {hasActionsColumn && <col className={actionsHeaderClasses} />}
+          </colgroup>
+        )}
+
+        {!isTiles && isHeaderVisible && (
           <thead>
             <tr>
               {/* Checkbox column */}
               {onSelectRow && (
-                <th className="vuiTableHeaderSelect">
+                <th className={classNames("vuiTableHeaderSelect", stickySelectClasses)}>
                   <VuiTableCell>
                     <VuiCheckbox {...selectAllCheckboxProps} />
                   </VuiTableCell>
@@ -459,7 +546,7 @@ export const VuiTable = <T extends Row>({
                 const styles = width ? { width } : undefined;
 
                 return (
-                  <th key={name} style={styles}>
+                  <th key={name} style={styles} className={getColumnClasses(column) || undefined}>
                     <VuiTableHeaderCell
                       column={column}
                       onSort={handleSort}
@@ -470,18 +557,22 @@ export const VuiTable = <T extends Row>({
               })}
 
               {/* Actions column */}
-              {(actions || hasExpandableRows) && (
-                <th
-                  className={classNames("vuiTableHeaderActions", {
-                    "vuiTableHeaderActions--extended": actions && hasExpandableRows
-                  })}
-                />
-              )}
+              {hasActionsColumn && <th className={actionsHeaderClasses} />}
             </tr>
           </thead>
         )}
 
-        <tbody>{tableContent}</tbody>
+        {groups && isInteractive ? groups.map(renderGroup) : <tbody>{tableContent}</tbody>}
+
+        {footerRows && footerRows.length > 0 && isInteractive && (
+          <VuiTableFooter
+            rows={footerRows}
+            columns={columns}
+            hasSelectColumn={hasSelectColumn}
+            hasActionsColumn={hasActionsColumn}
+            isFirstColumnSticky={hasStickyColumn}
+          />
+        )}
       </table>
 
       {/* Pagination */}

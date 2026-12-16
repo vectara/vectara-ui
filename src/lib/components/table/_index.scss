@@ -1,6 +1,7 @@
 $tableResponsiveBreakpointMedium: 800px;
 $tableResponsiveBreakpointSmall: 500px;
 $tableTileMinWidth: 320px;
+$tableSelectColumnWidth: 32px;
 
 // Lays out a row as a tile, with the checkbox in the top left and the actions in the top right.
 // Without either of them, the tile's content moves up to the first grid row.
@@ -44,6 +45,90 @@ $tableTileMinWidth: 320px;
 
   & > .vuiTableRowTile {
     grid-column: 1 / -1;
+  }
+}
+
+// Cells in the responsive layout and in tiles start at the same edge as their labels.
+@mixin tableCellAlignStart {
+  text-align: left;
+
+  & > .vuiTableCellWrapper > .vuiTableCell {
+    justify-content: flex-start;
+  }
+}
+
+// Lays out a group's heading or a footer row where there are no columns, with a label for each of its cells.
+@mixin tableSummaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: $sizeL;
+  row-gap: $sizeXs;
+  padding: $sizeS $sizeM;
+
+  & > th,
+  & > td {
+    display: block;
+    padding: 0;
+  }
+
+  & > :first-child {
+    flex: 1 0 100%;
+  }
+
+  & > .vuiTableSummaryCell--empty {
+    display: none;
+  }
+
+  & > td:not(:first-child) > .vuiTableCellWrapper > .vuiTableCell__label {
+    display: block;
+  }
+
+  & > .vuiTableCell--alignRight {
+    @include tableCellAlignStart;
+  }
+}
+
+// Keeps the first column in place while the others scroll beneath it.
+@mixin tableStickyFirstColumn {
+  // Collapsed borders don't move with sticky cells, so the cells draw the borders of their rows instead.
+  border-collapse: separate;
+  border-spacing: 0;
+
+  & > thead > tr {
+    border-color: var(--vui-color-border-medium);
+  }
+
+  & > * > tr > th,
+  & > * > tr > td {
+    border-bottom: 1px solid;
+    border-bottom-color: inherit;
+  }
+
+  & > * > tr > .vuiTableCell--sticky {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    // The row's background hides whatever scrolls beneath the cell.
+    background-color: inherit;
+  }
+
+  & > * > tr > .vuiTableCell--stickyAfterSelect {
+    left: $tableSelectColumnWidth;
+  }
+
+  // Keep the next row's background from covering the shadow of a highlighted row.
+  & > tbody > tr.vuiTableRow-isBeingActedUpon,
+  & > tbody > tr:not(.vuiTableRow--inert):hover {
+    position: relative;
+    z-index: 2;
+  }
+
+  // A heading that spans the table stays in view by sticking within its cell.
+  & > tbody > tr > th > .vuiTableGroupHeading__spanningContent {
+    position: sticky;
+    left: $sizeXxs;
+    width: min(100%, calc(100cqi - #{$sizeXxs * 2}));
   }
 }
 
@@ -114,6 +199,48 @@ $tableTileMinWidth: 320px;
 
   & > tbody > .vuiTableRow-isActive {
     background-color: var(--vui-color-light-shade);
+  }
+
+  & > tbody > .vuiTableRow--isClickable {
+    cursor: pointer;
+  }
+
+  & > tbody > .vuiTableGroupHeading {
+    background-color: var(--vui-color-light-shade);
+
+    & > th,
+    & > td {
+      font-size: $fontSizeStandard;
+      font-weight: $fontWeightBold;
+      padding: $sizeXs $sizeXxs;
+      text-align: left;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+  }
+
+  & > tfoot > tr {
+    border-bottom: 1px solid var(--vui-color-border-light);
+
+    & > td {
+      font-size: $fontSizeStandard;
+      font-weight: $fontWeightBold;
+      padding: $sizeXxs;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+
+    .vuiTableCell__label {
+      display: none;
+    }
+  }
+
+  & > * > tr > .vuiTableCell--alignRight {
+    text-align: right;
+
+    & > .vuiTableCellWrapper > .vuiTableCell {
+      justify-content: flex-end;
+    }
   }
 
   & > thead > tr > th {
@@ -255,6 +382,24 @@ $tableTileMinWidth: 320px;
   }
 }
 
+@container (width < #{$tableResponsiveBreakpointMedium}) {
+  .vuiTable--responsive {
+    // The class is repeated to outrank the styles that lay out each row as a card.
+    & > tbody > tr.vuiTableSummaryRow.vuiTableSummaryRow,
+    & > tfoot > tr.vuiTableSummaryRow {
+      @include tableSummaryRow;
+    }
+
+    & > tbody > tr > .vuiTableCell--alignRight {
+      @include tableCellAlignStart;
+    }
+
+    &.vuiTable--noHeader > * > tr > td > .vuiTableCellWrapper > .vuiTableCell__label {
+      display: none;
+    }
+  }
+}
+
 @container (width < #{$tableResponsiveBreakpointSmall}) {
   .vuiTable--responsive {
     & > tbody > tr:not(.vuiTableRowExpandedContent) {
@@ -297,11 +442,56 @@ $tableTileMinWidth: 320px;
     }
   }
 
+  & > tbody + tbody,
+  & > tbody + tfoot {
+    margin-top: $sizeM;
+  }
+
+  & > tfoot {
+    display: block;
+  }
+
   // Loading, empty, and error states span all of the tiles' columns.
   & > tbody > .vuiTableRow--inert {
     display: grid;
     grid-column: 1 / -1;
     border-bottom: none;
+  }
+
+  & > * > tr.vuiTableSummaryRow {
+    @include tableSummaryRow;
+  }
+}
+
+// Sticky first column
+.vuiTableWrapper--stickyFirstColumn {
+  // Keep the sticky cells from covering anything outside of the table.
+  isolation: isolate;
+
+  & > .vuiTableBlock {
+    z-index: 3;
+  }
+}
+
+// Sticky cells inherit this. It has no specificity, so that any background set on a row overrides it.
+:where(.vuiTable--stickyFirstColumn > * > tr) {
+  background-color: var(--vui-color-empty-shade);
+}
+
+.vuiTable--stickyFirstColumn:not(.vuiTable--responsive) {
+  @include tableStickyFirstColumn;
+}
+
+@container (width >= #{$tableResponsiveBreakpointMedium}) {
+  .vuiTable--stickyFirstColumn.vuiTable--responsive {
+    @include tableStickyFirstColumn;
+  }
+}
+
+// A shadow along the sticky column's edge indicates that there's more to the left.
+.vuiTableWrapper--scrolledSideways > .vuiTable > * > tr {
+  & > .vuiTableCell--sticky:not(.vuiTableRowSelect):not(.vuiTableHeaderSelect) {
+    box-shadow: 1px 0 0 var(--vui-color-border-light), 6px 0 8px -6px rgba(0, 0, 0, 0.18);
   }
 }
 
@@ -333,7 +523,7 @@ $tableTileMinWidth: 320px;
 }
 
 .vuiTableHeaderSelect {
-  width: 32px;
+  width: $tableSelectColumnWidth;
 
   .vuiTableCellWrapper {
     text-align: left; // Align checkbox with checkboxes in table rows.
