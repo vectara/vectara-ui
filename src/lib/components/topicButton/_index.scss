@@ -2,7 +2,7 @@
   display: inline-block;
   text-decoration: none;
   background-color: var(--vui-color-empty-shade);
-  border-radius: $radiusPill;
+  border-radius: $radiusCard;
   box-shadow: $shadowLargeStart;
   transition: box-shadow $transitionSpeed, border-color $transitionSpeed;
   overflow: hidden;
@@ -36,10 +36,8 @@
   padding: $sizeS $sizeM;
 }
 
-// Multi-line grid tiles keep card corners; a pill only suits a single row.
 .vuiTopicButton--compactGrid {
   padding: $sizeM;
-  border-radius: $radiusCard;
 }
 
 // A subtle vertical rule separating the title from the description in the compact row.
