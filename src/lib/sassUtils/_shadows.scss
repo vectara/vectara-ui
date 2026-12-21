@@ -1,5 +1,6 @@
 $shadowSmallStart: rgba(60, 64, 67, 0.3) 0px 0px 0px 0px, rgba(60, 64, 67, 0.15) 0px 0px 0px 0px;
-$shadowSmallEnd: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+// Hover lift, a little lighter than before.
+$shadowSmallEnd: rgba(60, 64, 67, 0.2) 0px 1px 2px 0px, rgba(60, 64, 67, 0.1) 0px 2px 6px 2px;
 
 // Resting shadow for raised surfaces, in a soft neutral ink.
 $shadowLargeStart: rgba(28, 29, 34, 0) 0px 0 0 0, rgba(28, 29, 34, 0.08) 0px 1px 3px;
