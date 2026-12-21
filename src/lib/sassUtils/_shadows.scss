@@ -1,9 +1,9 @@
-$shadowSmallStart: rgba(28, 29, 34, 0) 0px 0px 0px 0px, rgba(28, 29, 34, 0) 0px 0px 0px 0px;
-// Softer, neutral-tinted shadows.
-$shadowSmallEnd: rgba(28, 29, 34, 0.06) 0px 1px 2px 0px, rgba(28, 29, 34, 0.06) 0px 2px 6px 0px;
+$shadowSmallStart: rgba(60, 64, 67, 0.3) 0px 0px 0px 0px, rgba(60, 64, 67, 0.15) 0px 0px 0px 0px;
+$shadowSmallEnd: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
 
+// Resting shadow for raised surfaces, in a soft neutral ink.
 $shadowLargeStart: rgba(28, 29, 34, 0) 0px 0 0 0, rgba(28, 29, 34, 0.08) 0px 1px 3px;
-$shadowLargeEnd: rgba(28, 29, 34, 0.1) 0px 6px 16px -4px, rgba(28, 29, 34, 0.08) 0px 2px 6px -2px;
+$shadowLargeEnd: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
 
 // Overlays: a small lift for popovers and menus, a soft large one for modals.
 $shadowOverlay: rgba(28, 29, 34, 0.08) 0px 4px 12px 0px, rgba(28, 29, 34, 0.06) 0px 1px 3px 0px;
