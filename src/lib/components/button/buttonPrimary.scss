@@ -1,9 +1,8 @@
 @use "sass:map";
 
-// Hover darkens the fill slightly instead of lifting the button.
 .vuiButtonPrimary {
   &:not(.vuiBaseButton-isDisabled):hover {
-    filter: brightness(0.94);
+    box-shadow: $shadowSmallEnd;
   }
 
   &:focus-visible {

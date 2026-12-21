@@ -1,9 +1,8 @@
 @use "sass:map";
 
-// Hover tints the background instead of lifting the button.
 .vuiButtonSecondary {
   &:not(.vuiBaseButton-isDisabled):hover {
-    background-color: var(--vui-color-light-shade);
+    box-shadow: $shadowSmallEnd;
   }
 }
 

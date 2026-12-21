@@ -6,8 +6,10 @@
   background-color: var(--vui-color-light-shade);
   border-radius: $radiusTag;
   transition: all $transitionSpeed;
+  box-shadow: $shadowSmallStart;
 
   &:hover {
+    box-shadow: $shadowSmallEnd;
     border-color: var(--vui-color-medium-shade);
   }
 }

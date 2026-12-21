@@ -173,7 +173,8 @@ $tableSelectColumnWidth: 32px;
 
     &.vuiTableRow-isBeingActedUpon,
     &:not(.vuiTableRow--inert):hover {
-      background-color: var(--vui-color-light-shade);
+      box-shadow: $shadowSmallEnd;
+      border-bottom-color: transparent;
     }
 
     &:last-child {

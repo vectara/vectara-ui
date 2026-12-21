@@ -2,9 +2,9 @@
   display: inline-block;
   text-decoration: none;
   background-color: var(--vui-color-empty-shade);
-  border: 1px solid var(--vui-color-border-light);
   border-radius: $radiusPill;
-  transition: background-color $transitionSpeed, border-color $transitionSpeed;
+  box-shadow: $shadowLargeStart;
+  transition: box-shadow $transitionSpeed, border-color $transitionSpeed;
   overflow: hidden;
   padding: $sizeM $sizeL;
   text-align: left;
@@ -25,13 +25,11 @@
 }
 
 .vuiTopicButton--primary:hover {
-  border-color: var(--vui-color-primary-shade);
-  background-color: var(--vui-color-primary-background);
+  box-shadow: $shadowLargeEnd, var(--vui-color-primary-shade) 0 0 1px 1px;
 }
 
 .vuiTopicButton--accent:hover {
-  border-color: var(--vui-color-accent-shade);
-  background-color: var(--vui-color-accent-background);
+  box-shadow: $shadowLargeEnd, var(--vui-color-accent-shade) 0 0 1px 1px;
 }
 
 .vuiTopicButton--compactRow {
