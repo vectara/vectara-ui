@@ -93,6 +93,16 @@ $color: (
   }
 }
 
+.vuiBadge--success,
+.vuiBadge--warning,
+.vuiBadge--danger {
+  border-radius: $radiusPill;
+}
+
+.vuiBadge--neutral {
+  border-radius: $radiusTag;
+}
+
 // Background and text colors are applied inline.
 .vuiBadge--custom {
   border: 1px solid transparent;
