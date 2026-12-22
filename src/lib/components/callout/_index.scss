@@ -39,7 +39,7 @@ $color: (
 
 @each $colorName, $colorValue in $color {
   .vuiCallout--#{$colorName} {
-    border-radius: $radiusTag;
+    border-radius: $radiusXs;
     border: 1px solid #{map.get($colorValue, "border-color")};
     background-color: #{map.get($colorValue, "background-color")};
   }

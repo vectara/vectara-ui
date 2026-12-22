@@ -11,7 +11,7 @@ $diffViewerMargin: $sizeM;
   flex-direction: column;
   background-color: var(--vui-color-empty-shade);
   border-radius: $sizeXxs;
-  box-shadow: $shadowModal;
+  box-shadow: $shadowXLarge;
   overflow: hidden;
   // Transition in and out. The JS keeps this mounted until the transition completes.
   transform: translateY(12px);

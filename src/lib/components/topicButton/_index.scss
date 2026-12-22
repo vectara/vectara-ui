@@ -2,7 +2,7 @@
   display: inline-block;
   text-decoration: none;
   background-color: var(--vui-color-empty-shade);
-  border-radius: $radiusCard;
+  border-radius: $radiusM;
   box-shadow: $shadowLargeStart;
   transition: box-shadow $transitionSpeed, border-color $transitionSpeed;
   overflow: hidden;

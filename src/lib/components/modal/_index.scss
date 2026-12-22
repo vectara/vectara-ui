@@ -26,10 +26,10 @@
   width: 100%;
   max-height: calc(100% - $sizeM * 2);
   background-color: var(--vui-color-empty-shade);
-  border-radius: $radiusModal;
+  border-radius: $radiusL;
   z-index: $modalZIndex;
   pointer-events: none;
-  box-shadow: $shadowModal;
+  box-shadow: $shadowXLarge;
   transition: height $transitionSpeed, max-width $transitionSpeed, max-height $transitionSpeed;
 }
 
@@ -83,7 +83,7 @@ $size: (
   padding: $sizeS $sizeM;
   background-color: var(--vui-color-light-shade);
   border-top: 1px solid var(--vui-color-border-light);
-  border-radius: 0 0 $radiusModal $radiusModal;
+  border-radius: 0 0 $radiusL $radiusL;
 }
 
 // Color

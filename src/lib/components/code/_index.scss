@@ -54,7 +54,7 @@ $fullscreenMargin: $sizeM;
   scrollbar-width: thin;
   scrollbar-gutter: stable;
   border-radius: $sizeXxs;
-  box-shadow: $shadowModal;
+  box-shadow: $shadowXLarge;
   // Transition in and out. The JS keeps this mounted until the transition completes.
   transform: translateY(12px);
   opacity: 0;
