@@ -1,5 +1,5 @@
 .vuiSummary {
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
 }
 
 .vuiSummaryCitation {
@@ -10,9 +10,9 @@
   background-color: var(--vui-color-light-shade);
   color: var(--vui-color-dark-shade);
   padding: $sizeXxxs $sizeXs;
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   border-radius: $sizeXxs;
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
   line-height: 1.4;
   transition: all $transitionSpeed;
 

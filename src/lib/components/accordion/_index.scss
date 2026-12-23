@@ -1,6 +1,6 @@
 .vuiAccordionHeader {
-  font-size: $fontSizeSmall;
-  font-weight: $fontWeightBold;
+  font-size: $fontSizeXs;
+  font-weight: $fontWeightSemibold;
   padding: $sizeXs $sizeS;
   // Work inside panels or other containers with different background colors.
   background-color: transparent;
@@ -18,7 +18,7 @@
 
 .vuiAccordionHeader--isOpen {
   color: var(--vui-color-text);
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
   border-bottom-right-radius: 0;
   border-bottom-left-radius: 0;
 }

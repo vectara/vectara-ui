@@ -31,12 +31,12 @@
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
 }
 
 .vuiStepNavigator__triggerCount {
   flex: 0 0 auto;
-  font-weight: $fontWeightNormal;
+  font-weight: $fontWeightRegular;
   color: var(--vui-color-subdued-shade);
 }
 

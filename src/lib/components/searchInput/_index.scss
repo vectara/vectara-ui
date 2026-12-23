@@ -52,7 +52,7 @@
 
   .vuiSearchInput__input {
     padding: $sizeXs * 0.6 $sizeS $sizeXs * 0.6 $sizeL + $sizeS;
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
   }
 }
 
@@ -63,7 +63,7 @@
 
   .vuiSearchInput__input {
     padding: $sizeXs $sizeM $sizeXs $sizeXl + $sizeXs;
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
   }
 }
 
@@ -74,7 +74,7 @@
 
   .vuiSearchInput__input {
     padding: $sizeS $sizeM $sizeS $sizeXl + $sizeS;
-    font-size: $fontSizeLarge;
+    font-size: $fontSizeL;
   }
 }
 
@@ -101,12 +101,12 @@
 
 .vuiSearchInput--m .vuiSearchInput__ghostText {
   padding: $sizeXs $sizeM $sizeXs $sizeXl + $sizeXs;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
 }
 
 .vuiSearchInput--l .vuiSearchInput__ghostText {
   padding: $sizeS $sizeM $sizeS $sizeXl + $sizeS;
-  font-size: $fontSizeLarge;
+  font-size: $fontSizeL;
 }
 
 .vuiSearchInput__clearButton {
@@ -156,7 +156,7 @@
   background-color: var(--vui-color-empty-shade);
   text-decoration: none;
   padding: ($sizeXxs + 1px) $sizeS;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-text);
   width: 100%;
   text-align: left;

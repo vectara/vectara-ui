@@ -26,14 +26,14 @@ $spansChevronWidth: 24px;
   }
 
   th {
-    font-size: $fontSizeStandard;
-    font-weight: $fontWeightBold;
+    font-size: $fontSizeS;
+    font-weight: $fontWeightSemibold;
     padding: $sizeXxs;
     text-align: left;
   }
 
   td {
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
     padding: $sizeXxs;
     vertical-align: middle;
     word-break: break-word;

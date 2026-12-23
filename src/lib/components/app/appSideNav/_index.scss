@@ -1,7 +1,7 @@
 @mixin appSideNavItem--m {
   display: block;
   color: var(--vui-color-text);
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   padding: 0 $sizeM;
   margin-left: -$sizeM;
   padding-top: $appSideNavLinkSpacing;
@@ -11,7 +11,7 @@
 @mixin appSideNavItem--l {
   display: block;
   color: var(--vui-color-text);
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
   padding: 0 $sizeM;
   padding-top: $appSideNavLinkSpacing + 2px;
   padding-bottom: $appSideNavLinkSpacing + 2px;

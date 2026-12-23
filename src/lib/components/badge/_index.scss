@@ -8,21 +8,21 @@
 }
 
 .vuiBadge--l {
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
   line-height: 1.25;
   padding: $sizeXs $sizeS;
   border-radius: $sizeL;
 }
 
 .vuiBadge--m {
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   line-height: 1.25;
   padding: $sizeXxs $sizeXs;
   border-radius: $sizeS;
 }
 
 .vuiBadge--s {
-  font-size: $fontSizeXsmall;
+  font-size: $fontSizeXs;
   line-height: 1.25;
   padding: $sizeXxxs $sizeXs;
   border-radius: $sizeS;

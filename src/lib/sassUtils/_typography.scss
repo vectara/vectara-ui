@@ -1,5 +1,64 @@
 @use "sass:map";
+@use "sass:math";
 
+// Type scale. Nothing is smaller than 12px. UI text steps by 2px up to 20px,
+// then titles use 24, 30 and 36px. Names follow the $size scale.
+$fontSizeXs: 12px; // Captions, badges, labels, title xxs.
+$fontSizeS: 14px; // Body, controls, menus, title xs.
+$fontSizeM: 16px; // Lead text, large controls.
+$fontSizeL: 18px; // Title s, card titles.
+$fontSizeXl: 20px; // Section headings.
+$fontSizeXxl: 24px; // Title m.
+$fontSizeXxxl: 30px; // Title l.
+$fontSizeXxxxl: 36px; // Title xl and xxl.
+
+// Line height paired with each size, as a ratio so it still scales with the
+// font, chosen so every line lands on the 4px grid (e.g. 14px -> 20px).
+// For now only headings use these; body and UI text keep their own ratios.
+$lineHeightXs: math.div(16, 12);
+$lineHeightS: math.div(20, 14);
+$lineHeightM: math.div(24, 16);
+$lineHeightL: math.div(24, 18);
+$lineHeightXl: math.div(28, 20);
+$lineHeightXxl: math.div(32, 24);
+$lineHeightXxxl: math.div(36, 30);
+$lineHeightXxxxl: math.div(44, 36);
+
+// Letter spacing for headings only. Text below 18px always stays at 0.
+$letterSpacingTitleS: -0.005em; // 18-20px
+$letterSpacingTitleM: -0.01em; // 24px
+$letterSpacingTitleL: -0.015em; // 30px and up
+
+$fontWeightRegular: 400;
+$fontWeightMedium: 500;
+$fontWeightSemibold: 600;
+
+$labelFontWeight: $fontWeightSemibold;
+
+// Scale as a list, so rich-text headings can snap to the nearest step.
+$typeScale: (
+  $fontSizeXs: $lineHeightXs,
+  $fontSizeS: $lineHeightS,
+  $fontSizeM: $lineHeightM,
+  $fontSizeL: $lineHeightL,
+  $fontSizeXl: $lineHeightXl,
+  $fontSizeXxl: $lineHeightXxl,
+  $fontSizeXxxl: $lineHeightXxxl,
+  $fontSizeXxxxl: $lineHeightXxxxl
+);
+
+@function nearestFontSize($size) {
+  $best: $fontSizeXs;
+  @each $step, $lh in $typeScale {
+    @if math.abs($step - $size) < math.abs($best - $size) {
+      $best: $step;
+    }
+  }
+  @return $best;
+}
+
+// Deprecated: previous names, kept with their previous values so apps that
+// import VUI's Sass utilities keep compiling. Not used inside VUI.
 $fontSizeXsmall: 10px;
 $fontSizeSmall: 12px;
 $fontSizeStandard: 14px;
@@ -8,11 +67,8 @@ $fontSizeLarge: 18px;
 $fontSizeXLarge: 24px;
 $fontSizeXxLarge: 30px;
 $fontSizeXxxLarge: 40px;
-
 $fontWeightLight: 300;
 $fontWeightNormal: 400;
 $fontWeightStrong: 500;
 $fontWeightBold: 600;
 $fontWeightHeavy: 800;
-
-$labelFontWeight: $fontWeightBold;

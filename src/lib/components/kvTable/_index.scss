@@ -19,8 +19,8 @@
   display: table-cell;
   color: var(--vui-color-subdued-shade);
   white-space: nowrap;
-  font-weight: $fontWeightNormal;
-  font-size: $fontSizeStandard;
+  font-weight: $fontWeightRegular;
+  font-size: $fontSizeS;
   text-align: left;
   border-bottom: 1px solid var(--vui-color-border-light);
 }
@@ -29,7 +29,7 @@
 .vuiKvTableCell--value {
   display: table-cell;
   width: 100%;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   border-bottom: 1px solid var(--vui-color-border-light);
 }
 
@@ -73,8 +73,8 @@
 .vuiKvTableRow--header .vuiKvTableCell--key,
 .vuiKvTableRow--header .vuiKvTableCell--value {
   color: inherit;
-  font-size: $fontSizeSmall;
-  font-weight: $fontWeightBold;
+  font-size: $fontSizeXs;
+  font-weight: $fontWeightSemibold;
   padding: $sizeXs $sizeS;
   text-align: left;
   vertical-align: middle;

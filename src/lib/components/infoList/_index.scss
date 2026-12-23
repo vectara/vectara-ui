@@ -5,13 +5,13 @@
 }
 
 .vuiInfoListItem__title {
-  font-size: $fontSizeSmall;
-  font-weight: $fontWeightBold;
+  font-size: $fontSizeXs;
+  font-weight: $fontWeightSemibold;
   color: var(--vui-color-darker-shade);
 }
 
 .vuiInfoListItem__value {
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-darker-shade);
   margin-top: $sizeXxs;
 }

@@ -10,13 +10,13 @@
   position: absolute;
   left: -42px;
   top: 0;
-  font-weight: 600;
+  font-weight: $fontWeightSemibold;
   padding: $sizeXs;
   color: var(--vui-color-subdued-shade);
   padding: 4px 8px;
   width: 30px;
   text-align: center;
-  font-size: 12px;
+  font-size: $fontSizeXs;
   border-radius: $sizeXs;
   height: 23px;
   transition: all $transitionSpeed;

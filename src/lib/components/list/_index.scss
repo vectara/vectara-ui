@@ -4,7 +4,7 @@
   border-radius: $sizeL;
   background-color: var(--vui-color-light-shade);
   color: var(--vui-color-subdued-shade);
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
   line-height: 0;
   align-items: center;
 }
@@ -13,14 +13,14 @@
   width: $sizeM;
   height: $sizeM;
   padding: $sizeM;
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
 }
 
 .vuiListNumber--s {
   width: $sizeS;
   height: $sizeS;
   padding: $sizeS;
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
 }
 
 .vuiListNumber-isComplete {

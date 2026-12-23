@@ -35,7 +35,9 @@
   // Ensure PrismJS components wrap their lines instead of making the container super-wide.
   word-break: break-word !important;
   white-space: pre-wrap !important;
-  font-size: $fontSizeSmall !important;
+  font-size: $fontSizeXs !important;
+  // Use the theme's monospace font instead of the one Prism's theme sets.
+  font-family: var(--vui-font-family-monospace) !important;
   color: var(--vui-color-dark-shade) !important;
 }
 

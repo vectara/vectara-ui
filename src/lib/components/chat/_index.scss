@@ -23,7 +23,7 @@ $minChatWidth: 600px;
 
 .vuiChatButton {
   padding: $sizeXs $sizeS;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-text);
   background-color: var(--vui-color-primary-background);
   border: 1px solid var(--vui-color-border-medium);
@@ -102,7 +102,7 @@ $minChatWidth: 600px;
 
 .vuiChat__header {
   padding: $sizeXs $sizeS;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-text);
   background-color: var(--vui-color-primary-background);
   box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
@@ -118,12 +118,12 @@ $minChatWidth: 600px;
 
 .vuiChat__introduction {
   padding: $sizeM $sizeL 0;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-full-shade);
 }
 
 .vuiChat__turns {
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
 }
 
 .vuiChat__conversationActions {
