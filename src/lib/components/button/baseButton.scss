@@ -22,7 +22,7 @@
   border-radius: $sizeXxs;
   display: inline-flex;
   align-items: center;
-  font-weight: 500;
+  font-weight: $fontWeightMedium;
   box-shadow: $shadowSmallStart;
   transition: all $transitionSpeed;
   line-height: 1.2;
@@ -78,25 +78,25 @@
 
 // Size
 .vuiBaseButton--xs {
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   padding: $sizeXxs $sizeXs;
   height: 24px;
 }
 
 .vuiBaseButton--s {
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   padding: $sizeXs * 0.75 $sizeXs;
   height: 28px;
 }
 
 .vuiBaseButton--m {
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   padding: $sizeXs $sizeM;
   height: 34px;
 }
 
 .vuiBaseButton--l {
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
   padding: $sizeS $sizeL;
   height: 47px;
 }

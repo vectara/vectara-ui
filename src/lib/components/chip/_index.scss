@@ -15,13 +15,13 @@
 }
 
 .vuiChip__label {
-  font-weight: $fontWeightStrong;
+  font-weight: $fontWeightMedium;
   color: var(--vui-color-text);
 }
 
 .vuiChip__append {
   color: var(--vui-color-subdued-shade);
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   border-radius: $sizeS;
 }
 
@@ -29,7 +29,7 @@
   padding: $sizeXxs $sizeXs;
 
   .vuiChip__label {
-    font-size: $fontSizeSmall;
+    font-size: $fontSizeXs;
     // Ensures consistent chip height regardless of whether
     // append is present or not.
     line-height: 1.8;
@@ -44,7 +44,7 @@
   padding: $sizeXxs $sizeS;
 
   .vuiChip__label {
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
     // Ensures consistent chip height regardless of whether
     // append is present or not.
     line-height: 1.6;

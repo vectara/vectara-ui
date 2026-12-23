@@ -64,12 +64,12 @@ $color: (
 }
 
 .vuiMenuItem__title {
-  font-size: $fontSizeMedium;
+  font-size: $fontSizeM;
   line-height: 1.4;
 }
 
 .vuiMenuItem__text {
   color: var(--vui-color-subdued-shade);
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   line-height: 1.4;
 }

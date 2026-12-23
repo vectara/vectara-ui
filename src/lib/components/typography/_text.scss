@@ -151,14 +151,14 @@ $textRhythm: $sizeM;
     }
 
     th {
-      font-size: $fontSizeSmall;
-      font-weight: $fontWeightBold;
+      font-size: $fontSizeXs;
+      font-weight: $fontWeightSemibold;
       padding: $sizeXs $sizeS;
       text-align: left;
     }
 
     td {
-      font-size: $fontSizeStandard;
+      font-size: $fontSizeS;
       vertical-align: middle;
       padding: $sizeS $sizeS;
     }
@@ -202,43 +202,44 @@ $textRhythm: $sizeM;
   }
 
   h1 {
-    font-size: $fontSize * 2;
-    line-height: 1.1;
-    font-weight: $fontWeightStrong;
+    // Headings snap to the nearest step of the type scale, with its paired line height.
+    font-size: nearestFontSize($fontSize * 2);
+    line-height: map.get($typeScale, nearestFontSize($fontSize * 2));
+    font-weight: $fontWeightMedium;
     margin-bottom: $textRhythm;
   }
 
   h2 {
-    font-size: $fontSize * 1.5;
-    line-height: 1.2;
-    font-weight: $fontWeightNormal;
+    font-size: nearestFontSize($fontSize * 1.5);
+    line-height: map.get($typeScale, nearestFontSize($fontSize * 1.5));
+    font-weight: $fontWeightMedium;
     margin-bottom: $textRhythm;
   }
 
   h3 {
-    font-size: $fontSize * 1.25;
-    line-height: 1.3;
-    font-weight: $fontWeightNormal;
+    font-size: nearestFontSize($fontSize * 1.25);
+    line-height: map.get($typeScale, nearestFontSize($fontSize * 1.25));
+    font-weight: $fontWeightMedium;
     margin-bottom: $textRhythm;
   }
 
   h4 {
-    font-size: $fontSize;
-    line-height: 1.4;
+    font-size: nearestFontSize($fontSize);
+    line-height: map.get($typeScale, nearestFontSize($fontSize));
     font-weight: $labelFontWeight;
     margin-bottom: $textRhythm;
   }
 
   h5 {
-    font-size: $fontSize * 0.85;
-    line-height: 1.4;
+    font-size: nearestFontSize($fontSize * 0.85);
+    line-height: map.get($typeScale, nearestFontSize($fontSize * 0.85));
     font-weight: $labelFontWeight;
     margin-bottom: $textRhythm;
   }
 
   h6 {
-    font-size: $fontSize * 0.75;
-    line-height: 1.4;
+    font-size: nearestFontSize($fontSize * 0.75);
+    line-height: map.get($typeScale, nearestFontSize($fontSize * 0.75));
     font-weight: $labelFontWeight;
     margin-bottom: $textRhythm;
   }
@@ -246,20 +247,20 @@ $textRhythm: $sizeM;
 
 $size: (
   xs: (
-    size: $fontSizeSmall,
-    weight: $fontWeightStrong
+    size: $fontSizeXs,
+    weight: $fontWeightMedium
   ),
   s: (
-    size: $fontSizeStandard,
-    weight: $fontWeightNormal
+    size: $fontSizeS,
+    weight: $fontWeightRegular
   ),
   m: (
-    size: $fontSizeMedium,
-    weight: $fontWeightNormal
+    size: $fontSizeM,
+    weight: $fontWeightRegular
   ),
   l: (
-    size: $fontSizeLarge,
-    weight: $fontWeightNormal
+    size: $fontSizeL,
+    weight: $fontWeightRegular
   )
 );
 

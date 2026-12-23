@@ -18,20 +18,20 @@
 }
 
 .vuiAppSideNavTreeSection__subTitle {
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
   color: var(--vui-color-dark-shade);
 }
 
 .vuiAppSideNav--m {
   .vuiAppSideNavTreeSection__subTitle {
     @include appSideNavItem--m;
-    font-size: $fontSizeSmall;
+    font-size: $fontSizeXs;
   }
 }
 
 .vuiAppSideNav--l {
   .vuiAppSideNavTreeSection__subTitle {
     @include appSideNavItem--l;
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
   }
 }

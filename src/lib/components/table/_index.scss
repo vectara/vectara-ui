@@ -161,6 +161,8 @@ $tableSelectColumnWidth: 32px;
 }
 
 .vuiTable {
+  // TEMP: tabular numbers trial, to judge on the PR preview.
+  font-variant-numeric: tabular-nums;
   width: 100%;
   table-layout: fixed;
 
@@ -210,8 +212,8 @@ $tableSelectColumnWidth: 32px;
 
     & > th,
     & > td {
-      font-size: $fontSizeStandard;
-      font-weight: $fontWeightBold;
+      font-size: $fontSizeS;
+      font-weight: $fontWeightSemibold;
       padding: $sizeXs $sizeXxs;
       text-align: left;
       vertical-align: middle;
@@ -223,8 +225,8 @@ $tableSelectColumnWidth: 32px;
     border-bottom: 1px solid var(--vui-color-border-light);
 
     & > td {
-      font-size: $fontSizeStandard;
-      font-weight: $fontWeightBold;
+      font-size: $fontSizeS;
+      font-weight: $fontWeightSemibold;
       padding: $sizeXxs;
       vertical-align: middle;
       word-break: break-word;
@@ -244,15 +246,15 @@ $tableSelectColumnWidth: 32px;
   }
 
   & > thead > tr > th {
-    font-size: $fontSizeStandard;
-    font-weight: $fontWeightBold;
+    font-size: $fontSizeS;
+    font-weight: $fontWeightSemibold;
     padding: $sizeXxs;
     // Browsers center header text by default, which misaligns headers that wrap.
     text-align: left;
   }
 
   & > tbody > tr > td {
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
     padding: $sizeXxs;
     vertical-align: middle;
     word-break: break-word;
@@ -269,7 +271,7 @@ $tableSelectColumnWidth: 32px;
 }
 
 .vuiTableCell__label {
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   font-weight: $labelFontWeight;
   color: var(--vui-color-label);
 }

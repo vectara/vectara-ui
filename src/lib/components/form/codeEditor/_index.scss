@@ -11,8 +11,8 @@
   top: $sizeS;
   left: $sizeS;
   color: #999999;
-  font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
-  font-size: 12px;
+  font-family: var(--vui-font-family-monospace);
+  font-size: $fontSizeXs;
   line-height: 18px;
   pointer-events: none;
   z-index: 1;

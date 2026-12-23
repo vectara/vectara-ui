@@ -24,7 +24,7 @@
 .vuiSelect--s {
   select {
     padding: $sizeXxs * 1.5 $sizeS;
-    font-size: $fontSizeSmall;
+    font-size: $fontSizeXs;
     padding-right: 36px;
   }
 
@@ -36,7 +36,7 @@
 .vuiSelect--m {
   select {
     padding: $sizeXs $sizeM;
-    font-size: $fontSizeStandard;
+    font-size: $fontSizeS;
     padding-right: 40px;
   }
 
@@ -48,7 +48,7 @@
 .vuiSelect--l {
   select {
     padding: $sizeS $sizeM;
-    font-size: $fontSizeLarge;
+    font-size: $fontSizeL;
     padding-right: 48px;
   }
 

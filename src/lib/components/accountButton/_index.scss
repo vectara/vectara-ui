@@ -23,14 +23,14 @@
 }
 
 .vuiAccountButton__primaryLabel {
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
   color: var(--vui-color-full-shade);
-  font-weight: $fontWeightBold;
+  font-weight: $fontWeightSemibold;
 }
 
 .vuiAccountButton__secondaryLabel {
   margin-top: $sizeXxs;
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
   color: var(--vui-color-dark-shade);
 }
 

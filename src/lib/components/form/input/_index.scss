@@ -7,17 +7,17 @@
 
 .vuiInput--s {
   padding: $sizeXs * 0.75 $sizeS;
-  font-size: $fontSizeSmall;
+  font-size: $fontSizeXs;
 }
 
 .vuiInput--m {
   padding: $sizeXs $sizeM;
-  font-size: $fontSizeStandard;
+  font-size: $fontSizeS;
 }
 
 .vuiInput--l {
   padding: $sizeS $sizeM;
-  font-size: $fontSizeLarge;
+  font-size: $fontSizeL;
 }
 
 .vuiInput--fullWidth {
