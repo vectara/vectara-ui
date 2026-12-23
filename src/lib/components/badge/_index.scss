@@ -1,8 +1,6 @@
 @use "sass:map";
 
 .vuiBadge {
-  // TEMP: tabular numbers trial, to judge on the PR preview.
-  font-variant-numeric: tabular-nums;
   display: inline-block;
   font-family: inherit;
   white-space: nowrap;

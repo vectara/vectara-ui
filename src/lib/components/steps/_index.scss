@@ -133,8 +133,6 @@ $stepSizeM: 36px;
 }
 
 .vuiStep__number {
-  // TEMP: tabular numbers trial, to judge on the PR preview.
-  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   justify-content: center;

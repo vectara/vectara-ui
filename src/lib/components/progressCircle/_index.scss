@@ -39,8 +39,6 @@
 }
 
 .vuiProgressCircle__label {
-  // TEMP: tabular numbers trial, to judge on the PR preview.
-  font-variant-numeric: tabular-nums;
   position: absolute;
   font-size: $fontSizeXs;
   font-weight: $fontWeightSemibold;

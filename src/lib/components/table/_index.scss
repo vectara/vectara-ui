@@ -161,8 +161,6 @@ $tableSelectColumnWidth: 32px;
 }
 
 .vuiTable {
-  // TEMP: tabular numbers trial, to judge on the PR preview.
-  font-variant-numeric: tabular-nums;
   width: 100%;
   table-layout: fixed;
 
