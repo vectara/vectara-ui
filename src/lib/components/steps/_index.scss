@@ -109,8 +109,6 @@ $stepSizeM: 36px;
   border-radius: $sizeXxs;
 
   &:hover .vuiStep__number {
-  // TEMP: tabular numbers trial, to judge on the PR preview.
-  font-variant-numeric: tabular-nums;
     box-shadow: $shadowSmallEnd;
     transform: translateY(-2px);
   }
@@ -135,6 +133,8 @@ $stepSizeM: 36px;
 }
 
 .vuiStep__number {
+  // TEMP: tabular numbers trial, to judge on the PR preview.
+  font-variant-numeric: tabular-nums;
   display: flex;
   align-items: center;
   justify-content: center;
