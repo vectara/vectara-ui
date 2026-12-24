@@ -4,6 +4,7 @@
 
 - Scroll `VuiTabs` horizontally when its content overflows its container.
 - Left-align `VuiTable` header text that wraps onto multiple lines.
+- Fix `VuiPopover`, `VuiModal`, and `VuiDrawer` staying visible when they close right after opening.
 
 **Non-breaking changes**
 
