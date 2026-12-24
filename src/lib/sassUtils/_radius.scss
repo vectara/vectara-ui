@@ -1,0 +1,5 @@
+// Corner radii, kept separate from spacing so corners can change without moving layout.
+$radiusXs: 4px; // Callouts.
+$radiusS: 6px; // Buttons, inputs, selects, text areas, popovers, menus, side lists.
+$radiusM: 8px; // Cards, panels, topic buttons.
+$radiusL: 10px; // Modals and notifications.
