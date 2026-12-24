@@ -129,73 +129,80 @@ export const toRgb = (hex: string) => {
   return new ColorTranslator(hex, { legacyCSS: true }).RGB.slice(4, -1);
 };
 
-const colorAccent = "#5f30c3";
-const colorPrimary = "#045dda";
-const colorSuccess = "#249719";
-const colorWarning = "#a86f1b";
-const colorDanger = "#d22d2d";
+const colorAccent = "#7844cc";
+const colorPrimary = "#0b54ec";
+const colorSuccess = "#297102";
+const colorWarning = "#875901";
+const colorDanger = "#c31a20";
+
+// Palette rule (System v1)
+// - Hue: each colour takes its hue from the Vectara brand set (danger keeps VUI's red).
+// - Shade (text, icons, solid fills): same lightness for every hue, 6:1 on white.
+// - Background (tints): same lightness for every hue (OKLCH L 0.93), shade on it >= 4.6:1.
+// - Border: shade at 50% opacity.
+// - Neutrals: one hue (brand blue, OKLCH h 263) with near-zero chroma.
 
 // Semantic colors
 const colorAccentShade = colorAccent;
 const colorAccentBorder = toRgba(colorAccent, 0.5);
-const colorAccentBackground = "#efeaf9";
+const colorAccentBackground = "#eae3fe";
 
 const colorPrimaryShade = colorPrimary;
 const colorPrimaryBorder = toRgba(colorPrimary, 0.5);
-const colorPrimaryBackground = "#e8eefb";
+const colorPrimaryBackground = "#dce8ff";
 
 const colorSuccessShade = colorSuccess;
 const colorSuccessBorder = toRgba(colorSuccess, 0.5);
-const colorSuccessBackground = "#ebf4e9";
+const colorSuccessBackground = "#d6f1ce";
 
 const colorWarningShade = colorWarning;
 const colorWarningBorder = toRgba(colorWarning, 0.5);
-const colorWarningBackground = "#f6f1e9";
+const colorWarningBackground = "#ffe3c0";
 
 const colorDangerShade = colorDanger;
 const colorDangerBorder = toRgba(colorDanger, 0.5);
-const colorDangerBackground = "#fceaeb";
+const colorDangerBackground = "#ffe0dc";
 
 // Special colors
-const colorSubduedShade = "#6d7686";
+const colorSubduedShade = "#646d7f";
 
 // Neutral colors
 const colorEmptyShade = "#ffffff";
-const colorLightShade = "#f1f4f6";
-const colorMediumShade = "#cbd1de";
-const colorDarkShade = "#3f4551";
-const colorDarkerShade = "#1c1d22";
-const colorFullShade = "#0b0c0e";
+const colorLightShade = "#f2f4f9";
+const colorMediumShade = "#cdcfd4";
+const colorDarkShade = "#464b52";
+const colorDarkerShade = "#1a1c1f";
+const colorFullShade = "#0a0b0d";
 
 // Border colors
-const colorBorderLightShade = "#e3e4f3";
+const colorBorderLightShade = "#e4e6eb";
 
 // Categorical colors
 // Each hue pairs a tinted background with a saturated foreground for text and icons.
-const colorIndigoBackground = "#eef2ff";
-const colorIndigoText = "#4f46e5";
-const colorEmeraldBackground = "#ecfdf5";
-const colorEmeraldText = "#059669";
-const colorAmberBackground = "#fef3c7";
-const colorAmberText = "#b45309";
-const colorPinkBackground = "#fce7f3";
-const colorPinkText = "#be185d";
-const colorSkyBackground = "#e0f2fe";
-const colorSkyText = "#0369a1";
-const colorOrangeBackground = "#ffedd5";
-const colorOrangeText = "#c2410c";
-const colorSlateBackground = "#f1f5f9";
-const colorSlateText = "#475569";
-const colorTealBackground = "#ccfbf1";
-const colorTealText = "#0f766e";
-const colorLimeBackground = "#ecfccb";
-const colorLimeText = "#4d7c0f";
-const colorPurpleBackground = "#f3e8ff";
-const colorPurpleText = "#7e22ce";
-const colorFuchsiaBackground = "#fae8ff";
-const colorFuchsiaText = "#a21caf";
-const colorRedBackground = "#fee2e2";
-const colorRedText = "#b91c1c";
+const colorIndigoBackground = "#dce8ff";
+const colorIndigoText = "#0b54ec";
+const colorEmeraldBackground = "#d6f1ce";
+const colorEmeraldText = "#297102";
+const colorAmberBackground = "#ffe3c0";
+const colorAmberText = "#875901";
+const colorPinkBackground = "#ffdee9";
+const colorPinkText = "#b22b6f";
+const colorSkyBackground = "#cbeeff";
+const colorSkyText = "#016b8c";
+const colorOrangeBackground = "#ffe1d1";
+const colorOrangeText = "#a14a03";
+const colorSlateBackground = "#dce2ec";
+const colorSlateText = "#586377";
+const colorTealBackground = "#c1f5e9";
+const colorTealText = "#047062";
+const colorLimeBackground = "#e8ecc2";
+const colorLimeText = "#646705";
+const colorPurpleBackground = "#eae3fe";
+const colorPurpleText = "#7844cc";
+const colorFuchsiaBackground = "#fddbfb";
+const colorFuchsiaText = "#9d389c";
+const colorRedBackground = "#ffe0dc";
+const colorRedText = "#c31a20";
 
 // Chart colors
 // Each palette assigns the eight colorChart tokens, with a light and dark

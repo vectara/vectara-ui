@@ -4,14 +4,14 @@ import { Swatch } from "./Swatch";
 
 // Foreground colors for body copy and form labels.
 const textSwatches = [
-  { name: "Text", cssVariable: "--vui-color-text", value: "#1c1d22" },
-  { name: "Label", cssVariable: "--vui-color-label", value: "#1c1d22" }
+  { name: "Text", cssVariable: "--vui-color-text", value: "#1a1c1f" },
+  { name: "Label", cssVariable: "--vui-color-label", value: "#1a1c1f" }
 ];
 
 // Border colors for dividers, inputs, and surfaces.
 const borderSwatches = [
-  { name: "Border medium", cssVariable: "--vui-color-border-medium", value: "#cbd1de" },
-  { name: "Border light", cssVariable: "--vui-color-border-light", value: "#e3e4f3" }
+  { name: "Border medium", cssVariable: "--vui-color-border-medium", value: "#cdcfd4" },
+  { name: "Border light", cssVariable: "--vui-color-border-light", value: "#e4e6eb" }
 ];
 
 export const TextAndBorderColors = () => {
