@@ -54,9 +54,12 @@ export const VuiModal = ({
     if (isOpen) {
       returnFocusElRef.current = document.activeElement as HTMLElement;
       setIsContentVisible(true);
-      requestAnimationFrame(() => {
+      const frameId = requestAnimationFrame(() => {
         setShowTransition(true);
       });
+
+      // Closing before this frame runs would otherwise show the content again.
+      return () => cancelAnimationFrame(frameId);
     } else {
       returnFocusElRef.current?.focus();
       returnFocusElRef.current = null;
@@ -64,9 +67,11 @@ export const VuiModal = ({
 
       // Wait for the transition to complete before unmounting.
       // This duration should match the CSS transition speed.
-      window.setTimeout(() => {
+      const timeoutId = window.setTimeout(() => {
         setIsContentVisible(false);
       }, 200);
+
+      return () => window.clearTimeout(timeoutId);
     }
   }, [isOpen]);
 
